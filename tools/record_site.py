@@ -65,6 +65,21 @@ def dismiss(page, extra=None):
                 pass
 
 
+def sweep(page, box, secs, click_every=0):
+    """Glide the mouse along a smooth looping path inside box so hover effects keep reacting."""
+    import math
+    x0, y0, x1, y1 = box
+    cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    steps = max(int(secs * 30), 1)
+    for k in range(steps):
+        t = k / steps * 2 * math.pi * max(secs / 3.0, 1)
+        x, y = cx + rx * math.sin(t), cy + ry * math.sin(2 * t)
+        page.mouse.move(x, y)
+        if click_every and k % max(int(click_every * 30), 1) == int(click_every * 15):
+            page.mouse.click(x, y)
+        page.wait_for_timeout(10)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("url")
@@ -77,6 +92,13 @@ def main():
     ap.add_argument("--click", default=None, help="extra button label to click during warm-up (e.g. a popup 'Close')")
     ap.add_argument("--still", action="store_true", help="save a PNG screenshot instead of a video (out should be .png)")
     ap.add_argument("--loaded", action="store_true", help="start recording only once the page is fully loaded")
+    ap.add_argument("--sweep-click", type=float, default=0, help="with --sweep: click every N seconds (0 = never)")
+    ap.add_argument("--setup", default=None,
+                    help="python file run after warm-up with `page` in scope (e.g. tweak a demo's settings)")
+    ap.add_argument("--css", default=None, help="extra CSS injected before the take (e.g. hide a floating promo button)")
+    ap.add_argument("--sweep", default=None,
+                    help="x0,y0,x1,y1 (CSS px): move the cursor around this box during --hold-top, "
+                         "for hover-reactive demos (e.g. React Bits backgrounds)")
     a = ap.parse_args()
 
     prof = MOBILE if a.mobile else DESKTOP
@@ -95,6 +117,13 @@ def main():
             dismiss(page, a.click)
         except Exception as e:
             print("warm-up warning:", e)
+        if a.css:
+            ctx.add_init_script(f"document.addEventListener('DOMContentLoaded',()=>{{const s=document.createElement('style');s.textContent={a.css!r};document.head.appendChild(s)}})")
+            page.add_style_tag(content=a.css)
+        if a.setup:
+            exec(Path(a.setup).read_text(), {"page": page})
+            page.evaluate("window.scrollTo(0,0)")
+            page.wait_for_timeout(800)
         if a.still:
             page.wait_for_timeout(800)
             page.screenshot(path=a.out, full_page=False)
@@ -127,7 +156,10 @@ def main():
                 page.goto(a.url, wait_until="load", timeout=45000)
             except Exception as e:  # slow sites: keep whatever painted
                 print("load warning:", e)
-        page.wait_for_timeout(int(a.hold_top * 1000))
+        if a.sweep:
+            sweep(page, [float(v) for v in a.sweep.split(",")], a.hold_top, a.sweep_click)
+        else:
+            page.wait_for_timeout(int(a.hold_top * 1000))
         dist = a.scroll if a.scroll is not None else int(vh * 2.2)
         page.evaluate(SCROLL_JS, [dist, int(a.scroll_time * 1000)])
         page.wait_for_timeout(int(a.hold_end * 1000))

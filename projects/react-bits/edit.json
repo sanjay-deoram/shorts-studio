@@ -1,0 +1,37 @@
+{
+  "source": "raw/C0555.mp4",
+  "words": "words.json",
+  "output": "Final/react-bits.mp4",
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.08,
+    "pad_after": 0.12,
+    "remove_words": [[43, 62], [80, 81]],
+    "remove_times": []
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "as_spoken",
+    "overrides": { "14": "reactbits", "15": "dev" },
+    "emphasis": [],
+    "hide": [{ "start": 0, "until_word": 10 }]
+  },
+  "texts": [
+    { "text": "YOU CAN FIND", "at_word": 1, "until_word": 10, "x": 330, "y": 430, "size": 62, "font": "TikTok Sans Heavy", "outline": 4 },
+    { "text": "REALLY COOL", "at_word": 4, "until_word": 10, "x": 760, "y": 560, "size": 62, "font": "TikTok Sans Heavy", "outline": 4 },
+    { "text": "BACKGROUNDS", "at_word": 6, "until_word": 10, "x": 540, "y": 1180, "size": 210, "font": "Bricolage Condensed", "color": "#FFFFFF" },
+    { "text": "FOR YOUR NEXT PROJECT", "at_word": 7, "until_word": 10, "x": 540, "y": 1340, "size": 62, "font": "TikTok Sans Heavy", "outline": 4 }
+  ],
+  "overlays": [
+    { "file": "media/gradient-ascii.mp4", "media_start": 0.3, "at_word": 14, "until_word": 28, "w": 980, "y": 760, "sfx": "gazi/gazi_06", "sfx_vol": 1.0 },
+    { "file": "media/liquid-ether.mp4", "media_start": 0.5, "at_word": 29, "until_word": 30, "w": 980, "y": 760, "sfx": "gazi/gazi_01", "sfx_vol": 0.8 },
+    { "file": "media/silk.mp4", "media_start": 0.5, "at_word": 31, "until_word": 33, "w": 980, "y": 760, "sfx": "gazi/gazi_03", "sfx_vol": 0.8 }
+  ],
+  "sfx": [
+    { "name": "gazi/gazi_01", "at_word": 1, "vol": 0.9 },
+    { "name": "gazi/gazi_03", "at_word": 4, "vol": 0.9 },
+    { "name": "gazi/gazi_04", "at_word": 6, "vol": 1.1 }
+  ],
+  "music": null
+}
