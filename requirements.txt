@@ -1,0 +1,8 @@
+mlx-whisper
+playwright
+pillow
+numpy
+fonttools
+demucs
+soundfile
+rembg[cpu]

@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,Arial,60,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,{\pos(330,430)\fnInstrument Serif\fs84\c&H00FFFFFF\bord3\i1}if you want to
+Dialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,{\pos(760,560)\fnInstrument Serif\fs84\c&H00FFFFFF\bord3\i1}take your
+Dialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,{\pos(540,1170)\fnInstrument Serif\fs270\c&H000AD9F5\bord0\i1}design

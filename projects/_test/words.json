@@ -1,0 +1,643 @@
+{
+ "source": "/Volumes/Samsung SSD/Photos:Videos/Shorts/ClaudeAcademyApi.mp4",
+ "words": [
+  {
+   "i": 0,
+   "w": "Here's",
+   "start": 0.0,
+   "end": 0.22,
+   "p": 0.84
+  },
+  {
+   "i": 1,
+   "w": "one",
+   "start": 0.22,
+   "end": 0.32,
+   "p": 0.966
+  },
+  {
+   "i": 2,
+   "w": "of",
+   "start": 0.32,
+   "end": 0.44,
+   "p": 0.962
+  },
+  {
+   "i": 3,
+   "w": "the",
+   "start": 0.44,
+   "end": 0.46,
+   "p": 0.995
+  },
+  {
+   "i": 4,
+   "w": "resources",
+   "start": 0.46,
+   "end": 0.84,
+   "p": 0.99
+  },
+  {
+   "i": 5,
+   "w": "that",
+   "start": 0.84,
+   "end": 1.1,
+   "p": 0.887
+  },
+  {
+   "i": 6,
+   "w": "I",
+   "start": 1.1,
+   "end": 1.3,
+   "p": 0.989
+  },
+  {
+   "i": 7,
+   "w": "use",
+   "start": 1.3,
+   "end": 1.54,
+   "p": 0.716
+  },
+  {
+   "i": 8,
+   "w": "to",
+   "start": 1.54,
+   "end": 1.68,
+   "p": 0.996
+  },
+  {
+   "i": 9,
+   "w": "learn",
+   "start": 1.68,
+   "end": 1.86,
+   "p": 0.999
+  },
+  {
+   "i": 10,
+   "w": "more",
+   "start": 1.86,
+   "end": 2.06,
+   "p": 0.996
+  },
+  {
+   "i": 11,
+   "w": "about",
+   "start": 2.06,
+   "end": 2.26,
+   "p": 0.998
+  },
+  {
+   "i": 12,
+   "w": "AI",
+   "start": 2.26,
+   "end": 2.66,
+   "p": 0.967
+  },
+  {
+   "i": 13,
+   "w": "and",
+   "start": 2.66,
+   "end": 3.02,
+   "p": 0.496
+  },
+  {
+   "i": 14,
+   "w": "actually",
+   "start": 3.02,
+   "end": 3.26,
+   "p": 0.824
+  },
+  {
+   "i": 15,
+   "w": "came",
+   "start": 3.26,
+   "end": 3.5,
+   "p": 0.993
+  },
+  {
+   "i": 16,
+   "w": "directly",
+   "start": 3.5,
+   "end": 3.86,
+   "p": 0.996
+  },
+  {
+   "i": 17,
+   "w": "from",
+   "start": 3.86,
+   "end": 4.12,
+   "p": 0.999
+  },
+  {
+   "i": 18,
+   "w": "Cloud",
+   "start": 4.12,
+   "end": 4.3,
+   "p": 0.382
+  },
+  {
+   "i": 19,
+   "w": "Academy.",
+   "start": 4.3,
+   "end": 4.76,
+   "p": 0.971
+  },
+  {
+   "i": 20,
+   "w": "It's",
+   "start": 4.92,
+   "end": 5.0,
+   "p": 0.992
+  },
+  {
+   "i": 21,
+   "w": "called",
+   "start": 5.0,
+   "end": 5.14,
+   "p": 0.999
+  },
+  {
+   "i": 22,
+   "w": "building",
+   "start": 5.14,
+   "end": 5.44,
+   "p": 0.527
+  },
+  {
+   "i": 23,
+   "w": "with",
+   "start": 5.44,
+   "end": 5.62,
+   "p": 0.995
+  },
+  {
+   "i": 24,
+   "w": "a",
+   "start": 5.62,
+   "end": 5.72,
+   "p": 0.592
+  },
+  {
+   "i": 25,
+   "w": "Cloud",
+   "start": 5.72,
+   "end": 5.9,
+   "p": 0.701
+  },
+  {
+   "i": 26,
+   "w": "API.",
+   "start": 5.9,
+   "end": 6.3,
+   "p": 0.98
+  },
+  {
+   "i": 27,
+   "w": "It",
+   "start": 6.58,
+   "end": 6.64,
+   "p": 0.995
+  },
+  {
+   "i": 28,
+   "w": "goes",
+   "start": 6.64,
+   "end": 6.82,
+   "p": 0.998
+  },
+  {
+   "i": 29,
+   "w": "through",
+   "start": 6.82,
+   "end": 7.04,
+   "p": 0.999
+  },
+  {
+   "i": 30,
+   "w": "things",
+   "start": 7.04,
+   "end": 7.4,
+   "p": 0.995
+  },
+  {
+   "i": 31,
+   "w": "such",
+   "start": 7.4,
+   "end": 7.68,
+   "p": 0.994
+  },
+  {
+   "i": 32,
+   "w": "as",
+   "start": 7.68,
+   "end": 8.16,
+   "p": 0.998
+  },
+  {
+   "i": 33,
+   "w": "prompt",
+   "start": 8.16,
+   "end": 8.6,
+   "p": 0.966
+  },
+  {
+   "i": 34,
+   "w": "engineering",
+   "start": 8.6,
+   "end": 8.98,
+   "p": 0.987
+  },
+  {
+   "i": 35,
+   "w": "techniques",
+   "start": 8.98,
+   "end": 9.56,
+   "p": 0.991
+  },
+  {
+   "i": 36,
+   "w": "and",
+   "start": 9.56,
+   "end": 9.88,
+   "p": 0.958
+  },
+  {
+   "i": 37,
+   "w": "prompt",
+   "start": 9.88,
+   "end": 10.16,
+   "p": 0.993
+  },
+  {
+   "i": 38,
+   "w": "evaluation,",
+   "start": 10.16,
+   "end": 10.76,
+   "p": 0.991
+  },
+  {
+   "i": 39,
+   "w": "tool",
+   "start": 11.16,
+   "end": 11.96,
+   "p": 0.984
+  },
+  {
+   "i": 40,
+   "w": "use",
+   "start": 11.96,
+   "end": 12.22,
+   "p": 0.977
+  },
+  {
+   "i": 41,
+   "w": "with",
+   "start": 12.22,
+   "end": 12.4,
+   "p": 0.83
+  },
+  {
+   "i": 42,
+   "w": "Cloud,",
+   "start": 12.4,
+   "end": 12.66,
+   "p": 0.874
+  },
+  {
+   "i": 43,
+   "w": "rag",
+   "start": 13.22,
+   "end": 13.76,
+   "p": 0.405
+  },
+  {
+   "i": 44,
+   "w": "and",
+   "start": 13.76,
+   "end": 13.94,
+   "p": 0.926
+  },
+  {
+   "i": 45,
+   "w": "agentic",
+   "start": 13.94,
+   "end": 14.34,
+   "p": 0.915
+  },
+  {
+   "i": 46,
+   "w": "search,",
+   "start": 14.34,
+   "end": 14.7,
+   "p": 0.99
+  },
+  {
+   "i": 47,
+   "w": "MCP,",
+   "start": 15.54,
+   "end": 16.2,
+   "p": 0.967
+  },
+  {
+   "i": 48,
+   "w": "as",
+   "start": 16.38,
+   "end": 16.62,
+   "p": 0.995
+  },
+  {
+   "i": 49,
+   "w": "well",
+   "start": 16.62,
+   "end": 16.74,
+   "p": 1.0
+  },
+  {
+   "i": 50,
+   "w": "as",
+   "start": 16.74,
+   "end": 16.86,
+   "p": 0.99
+  },
+  {
+   "i": 51,
+   "w": "agents",
+   "start": 16.86,
+   "end": 17.3,
+   "p": 0.987
+  },
+  {
+   "i": 52,
+   "w": "and",
+   "start": 17.3,
+   "end": 17.6,
+   "p": 0.995
+  },
+  {
+   "i": 53,
+   "w": "workflows.",
+   "start": 17.6,
+   "end": 18.1,
+   "p": 0.992
+  },
+  {
+   "i": 54,
+   "w": "And",
+   "start": 18.38,
+   "end": 18.58,
+   "p": 0.97
+  },
+  {
+   "i": 55,
+   "w": "here",
+   "start": 18.58,
+   "end": 18.78,
+   "p": 0.997
+  },
+  {
+   "i": 56,
+   "w": "are",
+   "start": 18.78,
+   "end": 18.86,
+   "p": 0.616
+  },
+  {
+   "i": 57,
+   "w": "some",
+   "start": 18.86,
+   "end": 19.02,
+   "p": 1.0
+  },
+  {
+   "i": 58,
+   "w": "of",
+   "start": 19.02,
+   "end": 19.1,
+   "p": 0.996
+  },
+  {
+   "i": 59,
+   "w": "the",
+   "start": 19.1,
+   "end": 19.2,
+   "p": 1.0
+  },
+  {
+   "i": 60,
+   "w": "example",
+   "start": 19.2,
+   "end": 19.52,
+   "p": 0.663
+  },
+  {
+   "i": 61,
+   "w": "of",
+   "start": 19.52,
+   "end": 19.74,
+   "p": 0.999
+  },
+  {
+   "i": 62,
+   "w": "the",
+   "start": 19.74,
+   "end": 19.84,
+   "p": 0.999
+  },
+  {
+   "i": 63,
+   "w": "content",
+   "start": 19.84,
+   "end": 20.24,
+   "p": 0.999
+  },
+  {
+   "i": 64,
+   "w": "that",
+   "start": 20.24,
+   "end": 20.46,
+   "p": 0.997
+  },
+  {
+   "i": 65,
+   "w": "you'll",
+   "start": 20.46,
+   "end": 20.64,
+   "p": 0.972
+  },
+  {
+   "i": 66,
+   "w": "be",
+   "start": 20.64,
+   "end": 20.74,
+   "p": 1.0
+  },
+  {
+   "i": 67,
+   "w": "given.",
+   "start": 20.74,
+   "end": 21.0,
+   "p": 0.998
+  },
+  {
+   "i": 68,
+   "w": "If",
+   "start": 22.84,
+   "end": 23.24,
+   "p": 0.994
+  },
+  {
+   "i": 69,
+   "w": "you",
+   "start": 23.24,
+   "end": 23.32,
+   "p": 1.0
+  },
+  {
+   "i": 70,
+   "w": "guys",
+   "start": 23.32,
+   "end": 23.42,
+   "p": 0.999
+  },
+  {
+   "i": 71,
+   "w": "want",
+   "start": 23.42,
+   "end": 23.56,
+   "p": 0.999
+  },
+  {
+   "i": 72,
+   "w": "this",
+   "start": 23.56,
+   "end": 23.68,
+   "p": 0.999
+  },
+  {
+   "i": 73,
+   "w": "resource,",
+   "start": 23.68,
+   "end": 24.06,
+   "p": 0.998
+  },
+  {
+   "i": 74,
+   "w": "I'll",
+   "start": 24.2,
+   "end": 24.32,
+   "p": 0.999
+  },
+  {
+   "i": 75,
+   "w": "be",
+   "start": 24.32,
+   "end": 24.4,
+   "p": 1.0
+  },
+  {
+   "i": 76,
+   "w": "linking",
+   "start": 24.4,
+   "end": 24.64,
+   "p": 0.999
+  },
+  {
+   "i": 77,
+   "w": "it",
+   "start": 24.64,
+   "end": 24.8,
+   "p": 0.998
+  },
+  {
+   "i": 78,
+   "w": "directly",
+   "start": 24.8,
+   "end": 24.98,
+   "p": 0.999
+  },
+  {
+   "i": 79,
+   "w": "in",
+   "start": 24.98,
+   "end": 25.14,
+   "p": 0.998
+  },
+  {
+   "i": 80,
+   "w": "the",
+   "start": 25.14,
+   "end": 25.2,
+   "p": 1.0
+  },
+  {
+   "i": 81,
+   "w": "comments.",
+   "start": 25.2,
+   "end": 25.5,
+   "p": 1.0
+  },
+  {
+   "i": 82,
+   "w": "Feel",
+   "start": 25.68,
+   "end": 25.92,
+   "p": 0.997
+  },
+  {
+   "i": 83,
+   "w": "free",
+   "start": 25.92,
+   "end": 26.06,
+   "p": 1.0
+  },
+  {
+   "i": 84,
+   "w": "to",
+   "start": 26.06,
+   "end": 26.18,
+   "p": 1.0
+  },
+  {
+   "i": 85,
+   "w": "go",
+   "start": 26.18,
+   "end": 26.28,
+   "p": 1.0
+  },
+  {
+   "i": 86,
+   "w": "ahead",
+   "start": 26.28,
+   "end": 26.46,
+   "p": 1.0
+  },
+  {
+   "i": 87,
+   "w": "and",
+   "start": 26.46,
+   "end": 26.6,
+   "p": 1.0
+  },
+  {
+   "i": 88,
+   "w": "check",
+   "start": 26.6,
+   "end": 26.72,
+   "p": 1.0
+  },
+  {
+   "i": 89,
+   "w": "it",
+   "start": 26.72,
+   "end": 26.86,
+   "p": 1.0
+  },
+  {
+   "i": 90,
+   "w": "out.",
+   "start": 26.86,
+   "end": 27.0,
+   "p": 1.0
+  }
+ ],
+ "text": "Here's one of the resources that I use to learn more about AI and actually came directly from Cloud Academy. It's called building with a Cloud API. It goes through things such as prompt engineering techniques and prompt evaluation, tool use with Cloud, rag and agentic search, MCP, as well as agents and workflows. And here are some of the example of the content that you'll be given. If you guys want this resource, I'll be linking it directly in the comments. Feel free to go ahead and check it out."
+}

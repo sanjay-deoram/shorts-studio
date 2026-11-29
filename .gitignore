@@ -1,0 +1,14 @@
+# environment
+.venv/
+__pycache__/
+.DS_Store
+
+# big media: raw footage, renders, recordings (keep them on disk, not in git)
+*.mp4
+*.mov
+*.webm
+raw/
+projects/*/build/
+projects/*/renders/
+assets/fonts/_var/
+projects/*/fontvars/fonts

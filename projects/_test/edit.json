@@ -1,0 +1,91 @@
+{
+  "source": "raw/ClaudeAcademyApi.mp4",
+  "words": "words.json",
+  "output": "projects/_test/renders/test_full.mp4",
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.08,
+    "pad_after": 0.12,
+    "remove_words": [],
+    "remove_times": []
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "as_spoken",
+    "overrides": {
+      "18": "Claude",
+      "25": "Claude",
+      "42": "Claude",
+      "43": "RAG"
+    },
+    "emphasis": [
+      12
+    ],
+    "hide": [
+      {
+        "start": 0,
+        "until_word": 3
+      }
+    ]
+  },
+  "texts": [
+    {
+      "text": "HERE'S ONE",
+      "at_word": 0,
+      "until_word": 3,
+      "x": 760,
+      "y": 520,
+      "size": 64,
+      "font": "TikTok Sans Heavy"
+    },
+    {
+      "text": "resources",
+      "at_word": 4,
+      "until_word": 7,
+      "x": 430,
+      "y": 700,
+      "size": 170,
+      "font": "Rubik Glitch",
+      "color": "#B8FF3C"
+    }
+  ],
+  "overlays": [
+    {
+      "file": "media/site.mp4",
+      "at_word": 20,
+      "until_word": 26,
+      "w": 980,
+      "y": 760,
+      "sfx": "click"
+    },
+    {
+      "file": "media/before.png",
+      "at_word": 54,
+      "until_word": 59,
+      "w": 620,
+      "y": 780,
+      "label": "before",
+      "sfx": "pop"
+    },
+    {
+      "file": "media/after.png",
+      "at_word": 60,
+      "until_word": 67,
+      "w": 620,
+      "y": 780,
+      "label": "after",
+      "sfx": "ding",
+      "sfx_vol": 0.6
+    }
+  ],
+  "sfx": [
+    {
+      "name": "whoosh",
+      "at_word": 4,
+      "offset": -0.1,
+      "vol": 0.7
+    }
+  ],
+  "music": null
+}

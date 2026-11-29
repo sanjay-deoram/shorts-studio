@@ -1,0 +1,179 @@
+{
+  "source": "raw/design-short-orginal.mp4",
+  "words": "words.json",
+  "output": "Final/design-short.mp4",
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.08,
+    "pad_after": 0.12,
+    "remove_words": [],
+    "remove_times": []
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "as_spoken",
+    "overrides": {
+      "17": "resources",
+      "31": "Refero",
+      "55": "Linear",
+      "56": "ElevenLabs",
+      "57": "",
+      "88": "21st",
+      "89": "dev",
+      "130": "Taste",
+      "154": "em"
+    },
+    "emphasis": [
+      148,
+      149,
+      177
+    ],
+    "hide": [
+      {
+        "start": 0,
+        "until_word": 11
+      }
+    ]
+  },
+  "texts": [
+    {
+      "text": "IF YOU WANT TO",
+      "at_word": 1,
+      "until_word": 8,
+      "x": 330,
+      "y": 430,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "TAKE YOUR",
+      "at_word": 5,
+      "until_word": 8,
+      "x": 760,
+      "y": 560,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "DESIGN",
+      "at_word": 7,
+      "until_word": 8,
+      "x": 540,
+      "y": 1180,
+      "size": 250,
+      "font": "Bricolage Condensed",
+      "color": "#FFFFFF"
+    }
+  ],
+  "overlays": [
+    {
+      "file": "media/before.png",
+      "at_word": 9,
+      "until_word": 10,
+      "w": 940,
+      "y": 820,
+      "label": "before",
+      "sfx": "gazi/gazi_02",
+      "sfx_vol": 1.1
+    },
+    {
+      "file": "media/after.mp4",
+      "media_start": 3.0,
+      "at_word": 11,
+      "until_word": 12,
+      "w": 940,
+      "y": 820,
+      "label": "after",
+      "sfx": "gazi/gazi_05",
+      "sfx_vol": 1.1
+    },
+    {
+      "file": "media/refero.mp4",
+      "at_word": 31,
+      "until_word": 53,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.0
+    },
+    {
+      "file": "media/ds_apple_crop.png",
+      "at_word": 54,
+      "until_word": 54,
+      "end_offset": 0.24,
+      "w": 940,
+      "y": 780,
+      "sfx": "gazi/gazi_01",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/ds_linear_crop.png",
+      "at_word": 55,
+      "until_word": 55,
+      "end_offset": 0.38,
+      "w": 940,
+      "y": 780,
+      "sfx": "gazi/gazi_03",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/ds_elevenlabs_crop.png",
+      "at_word": 56,
+      "until_word": 57,
+      "end_offset": 0.3,
+      "w": 940,
+      "y": 780,
+      "sfx": "gazi/gazi_01",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/ds_figma_crop.png",
+      "at_word": 58,
+      "until_word": 60,
+      "w": 940,
+      "y": 780,
+      "sfx": "gazi/gazi_03",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/21st.mp4",
+      "at_word": 88,
+      "until_word": 126,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.0
+    },
+    {
+      "file": "media/taste.mp4",
+      "media_start": 1.5,
+      "at_word": 130,
+      "until_word": 149,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.0
+    }
+  ],
+  "sfx": [
+    {
+      "name": "gazi/gazi_01",
+      "at_word": 1,
+      "vol": 0.9
+    },
+    {
+      "name": "gazi/gazi_03",
+      "at_word": 5,
+      "vol": 0.9
+    },
+    {
+      "name": "gazi/gazi_04",
+      "at_word": 7,
+      "vol": 1.1
+    }
+  ],
+  "music": null
+}
