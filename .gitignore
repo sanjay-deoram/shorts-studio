@@ -12,3 +12,6 @@ projects/*/build/
 projects/*/renders/
 assets/fonts/_var/
 projects/*/fontvars/fonts
+
+# saved browser logins for record_site.py --profile (never commit)
+.browser-profile/

@@ -99,6 +99,11 @@ def main():
     ap.add_argument("--sweep", default=None,
                     help="x0,y0,x1,y1 (CSS px): move the cursor around this box during --hold-top, "
                          "for hover-reactive demos (e.g. React Bits backgrounds)")
+    ap.add_argument("--profile", default=None,
+                    help="persistent browser profile dir (keeps logins), e.g. .browser-profile")
+    ap.add_argument("--login", action="store_true",
+                    help="with --profile: open a visible browser at the url so you can sign in yourself; "
+                         "close the window when done (nothing is recorded)")
     a = ap.parse_args()
 
     prof = MOBILE if a.mobile else DESKTOP
@@ -107,9 +112,21 @@ def main():
     frames = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=[f"--force-device-scale-factor={dsf}"])
-        ctx = browser.new_context(**prof)
-        page = ctx.new_page()
+        if a.profile:
+            ctx = p.chromium.launch_persistent_context(a.profile, headless=not a.login,
+                                                       args=[f"--force-device-scale-factor={dsf}"], **prof)
+            browser = ctx
+            page = ctx.pages[0] if ctx.pages else ctx.new_page()
+            if a.login:
+                page.goto(a.url)
+                print("Sign in in the browser window, then close it.")
+                page.wait_for_event("close", timeout=0)
+                ctx.close()
+                return
+        else:
+            browser = p.chromium.launch(args=[f"--force-device-scale-factor={dsf}"])
+            ctx = browser.new_context(**prof)
+            page = ctx.new_page()
         # warm-up visit: decline cookie banners once (stored in the context) so the take is clean
         try:
             page.goto(a.url, wait_until="load", timeout=45000)
