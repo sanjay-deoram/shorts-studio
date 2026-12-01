@@ -68,6 +68,50 @@ def find_asset(name, folder):
     raise FileNotFoundError(f"asset not found: {name} in {folder}")
 
 
+def loudness_env(src, sr=8000, win=0.05):
+    """(window seconds, dB RMS per window) of the source audio, for dropping speechless pieces."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                         capture_output=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    n = int(sr * win)
+    a = a[: len(a) // n * n].reshape(-1, n)
+    return win, 20 * np.log10(np.sqrt((a ** 2).mean(axis=1)) + 1e-9)
+
+
+def detect_breaths(src, c):
+    """[[start, end], ...] of in-breaths: unvoiced, quieter than speech, mid-band hiss (1.2-3.8 kHz).
+    Fricatives (s, f, sh) are also unvoiced but sit higher (> 4 kHz), so the centroid band keeps them."""
+    import numpy as np
+    sr, hop, win = 16000, 320, 640
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                         capture_output=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    n = (len(a) - win) // hop
+    fr = np.lib.stride_tricks.sliding_window_view(a, win)[::hop][:n]
+    rms = 20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9)
+    P = np.abs(np.fft.rfft(fr * np.hanning(win), axis=1)) ** 2 + 1e-12
+    f = np.fft.rfftfreq(win, 1 / sr)
+    cen = (P * f).sum(axis=1) / P.sum(axis=1)
+    y = fr - fr.mean(axis=1, keepdims=True)
+    ac = np.fft.irfft(np.abs(np.fft.rfft(y, 2 * win, axis=1)) ** 2, axis=1)[:, :win]
+    voi = ac[:, sr // 400: sr // 70].max(axis=1) / (ac[:, 0] + 1e-12)
+    lo, hi = c.get("breath_db", [-42, -24])
+    is_b = (rms > lo) & (rms < hi) & (voi < 0.35) & (cen > 1200) & (cen < 3800)
+    out, i, t = [], 0, hop / sr
+    while i < n:
+        if is_b[i]:
+            j = i
+            while j < n and (is_b[j] or (j + 1 < n and is_b[j + 1])):   # bridge 1-frame dropouts
+                j += 1
+            if (j - i) * t >= c.get("breath_min", 0.15):
+                out.append([i * t + 0.01, j * t + win / sr - 0.02])
+            i = j
+        else:
+            i += 1
+    return out
+
+
 def detect_silences(src, db, min_dur):
     """[[start, end], ...] of real silences in the source audio."""
     r = subprocess.run(["ffmpeg", "-nostats", "-i", str(src), "-af", f"silencedetect=noise={db}dB:d={min_dur}",
@@ -89,7 +133,7 @@ def clean_word(w):
 
 # ---------------------------------------------------------------- timeline
 class Timeline:
-    def __init__(self, edit, words, src_dur, silences=()):
+    def __init__(self, edit, words, src_dur, silences=(), env=None):
         self.words = words
         c = edit["cuts"]
         removed = set()
@@ -132,10 +176,22 @@ class Timeline:
                     if b < e:
                         nk.append([b, e])
             keep = [k for k in nk if k[1] - k[0] > 0.04]
+        # cuts.drop_quiet: drop leftover pieces with no speech in them (room-tone blips between silences)
+        if env is not None and c.get("drop_quiet"):
+            win, db = env
+            floor = float(c.get("drop_quiet_db", -25))
+            keep = [[s, e] for s, e in keep
+                    if db[int(s / win): max(int(s / win) + 1, int(e / win))].max() > floor]
         self.keep = keep
+        # cuts.overlap: each segment's audio crossfades into the previous one's tail (J-cut feel, no dead air).
+        # Video stays a hard cut: segment k's picture starts `ov` in, so audio and video stay in sync.
+        ov = float(c.get("overlap", 0))
+        self.ov = [0.0] + [min(ov, (keep[k - 1][1] - keep[k - 1][0]) / 2, (keep[k][1] - keep[k][0]) / 2)
+                           for k in range(1, len(keep))]
         self.offsets = []
         acc = 0.0
-        for s, e in keep:
+        for (s, e), o in zip(keep, self.ov):
+            acc -= o
             self.offsets.append(acc)
             acc += e - s
         self.duration = acc
@@ -286,8 +342,10 @@ def render(name, preview=False):
     src = src if src.is_absolute() else ROOT / src
     (sw, sh), src_dur, _ = probe(src)
     c = edit["cuts"]
-    sil = detect_silences(src, c.get("silence_db", -35), c["max_gap"]) if c.get("cut_silences", True) else []
-    tl = Timeline(edit, words, src_dur, sil)
+    sil = detect_silences(src, c.get("silence_db", -35), c.get("silence_min", c["max_gap"])) if c.get("cut_silences", True) else []
+    if c.get("cut_breaths"):
+        sil = sil + [[a - c["pad_after"], b + c["pad_before"]] for a, b in detect_breaths(src, c)]
+    tl = Timeline(edit, words, src_dur, sil, loudness_env(src) if c.get("drop_quiet") else None)
     build = pdir / "build"
     build.mkdir(exist_ok=True)
     fonts_link = build / "fonts"
@@ -301,13 +359,24 @@ def render(name, preview=False):
     # 1) cut + concat source
     vparts, aparts = [], []
     for k, (s, e) in enumerate(tl.keep):
-        fc.append(f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS[v{k}]")
+        fc.append(f"[0:v]trim={s + tl.ov[k]:.3f}:{e:.3f},setpts=PTS-STARTPTS[v{k}]")
         d = e - s
         fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,"
                   f"afade=t=out:st={max(0, d - 0.012):.3f}:d=0.012[a{k}]")
         vparts.append(f"[v{k}]")
         aparts.append(f"[a{k}]")
-    fc.append(f"{''.join(v + a for v, a in zip(vparts, aparts))}concat=n={len(tl.keep)}:v=1:a=1[cv][voice]")
+    fc.append(f"{''.join(vparts)}concat=n={len(tl.keep)}:v=1:a=0[cv]")
+    if any(tl.ov):
+        prev = aparts[0]
+        for k in range(1, len(aparts)):
+            out = "[voice]" if k == len(aparts) - 1 else f"[ax{k}]"
+            if tl.ov[k] > 0.005:
+                fc.append(f"{prev}{aparts[k]}acrossfade=d={tl.ov[k]:.3f}:c1=tri:c2=tri{out}")
+            else:
+                fc.append(f"{prev}{aparts[k]}concat=n=2:v=0:a=1{out}")
+            prev = out
+    else:
+        fc.append(f"{''.join(aparts)}concat=n={len(tl.keep)}:v=0:a=1[voice]")
     fc.append(f"[cv]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p[base]")
     cur = "base"
 

@@ -109,6 +109,23 @@ def thud():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 18)
 
 
+def riser(dur=1.7):
+    """Suspense build: rising filtered noise + climbing detuned tone + accelerating pulse, hard stop at the end."""
+    x = t(dur)
+    prog = x / dur
+    env = prog ** 2.2
+    noise = rng.standard_normal(len(x))
+    sweep = lowpass(highpass(noise, 150 + 1200 * prog), 400 + 7000 * prog ** 1.6)
+    f = 90 * 2 ** (2.0 * prog)                      # climbs two octaves
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = sum(np.sin(k * ph * d) / k for k in (1, 2, 3) for d in (1.0, 1.006))
+    rate = 3 + 17 * prog ** 1.5                     # pulse speeds up 3 -> 20 Hz
+    pulse = 0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(rate) / SR) ** 2
+    y = (0.55 * sweep / (np.max(np.abs(sweep)) + 1e-9) + 0.45 * tone / 4) * pulse * env
+    y[-int(SR * 0.012):] *= np.linspace(1, 0, int(SR * 0.012))
+    return y
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     save("pop", pop())
@@ -120,3 +137,4 @@ if __name__ == "__main__":
     save("tick", tick(), 0.5)
     save("bubble", bubble(), 0.6)
     save("thud", thud(), 0.9)
+    save("riser", riser(), 0.75)

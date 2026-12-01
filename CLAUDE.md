@@ -3,6 +3,10 @@
 **This format and style is the standard for every video going forward** (approved on `projects/design-short`). Use
 that project's `edit.json` as the template for new edits.
 
+A second, separate format (screen recording as a big card on the macOS wallpaper + face in a rounded rect) lives in the `/split-screen` skill
+(`.claude/skills/split-screen/`, `tools/split_render.py`, `projects/<name>/split.json`). Only use it when asked;
+nothing below applies to it, and it never changes the standard edit.
+
 Vertical short-form videos (YouTube Shorts, Instagram Reels, TikTok) made **for phones**: 1080x1920, 30 fps.
 The goal is edits that feel **human-made**, not "AI-edited". Most visual interest comes from real screen
 recordings, screenshots and text, **not** motion graphics.
@@ -48,6 +52,15 @@ or files the user provides in `projects/<name>/media/`.
 ### Dead air and mistakes
 - Pauses longer than `cuts.max_gap` (0.35 s) between words are removed automatically, keeping 0.08 s before and
   0.12 s after each word so it doesn't sound clipped.
+- **Zero dead air (user preference, from `projects/buffer`):** no audible pause anywhere. Use
+  `"silence_db": -30, "silence_min": 0.12, "pad_before": 0.04, "pad_after": 0.07, "overlap": 0.06, "drop_quiet": true,
+  "cut_breaths": true`
+  with `max_gap` left at 0.35. The audio silence detector does the tightening (Whisper word timings drift in fast
+  speech and clip words if `max_gap` is small). `overlap` crossfades each phrase into the tail of the last word
+  (video stays a hard cut). `drop_quiet` removes leftover room-tone blips. Verify with
+  `ffmpeg -i Final/<name>.mp4 -af silencedetect=n=-30dB:d=0.1 -f null -` (should print no silences).
+- Whisper can merge a re-said hook into one stretched word (e.g. `your` lasting 2 s). If a word runs long, check the
+  audio levels there and re-transcribe that stretch alone.
 - Flubs, retakes and filler words: the user will tell you (timestamp or words). Cut them with `cuts.remove_words`
   (word-index ranges from the transcript) or `cuts.remove_times` (source seconds).
 - `project.py transcript` flags likely retakes (the same phrase said twice) and fillers. **Suggest** these cuts,
@@ -125,6 +138,10 @@ Always run the tools with `.venv/bin/python` from the repo root.
             "remove_words": [[12, 18]],        // inclusive word-index ranges to delete
             "remove_times": [[30.2, 31.0]],    // source seconds to delete
             "cut_silences": true, "silence_db": -35,  // also cut real audio silences > max_gap (Whisper hides pauses inside stretched words)
+            "silence_min": 0.12,               // min silence length to cut (default max_gap)
+            "overlap": 0.06,                   // audio crossfade at each cut (J-cut), video stays hard
+            "drop_quiet": true, "drop_quiet_db": -25,  // drop kept pieces with no speech (room-tone blips)
+            "cut_breaths": true,               // cut in-breaths: unvoiced, -42..-24 dB (breath_db), 1.2-3.8 kHz hiss, >= 0.15 s (breath_min)
             "keep_times": [[2.0, 2.6]] },      // source ranges whose pauses must NOT be cut (a deliberate beat)
   "captions": { "enabled": true, "max_words": 3, "case": "as_spoken" /* | lower | upper */,
                 "overrides": { "18": "Claude" },   // word index -> replacement text ("" hides the word)

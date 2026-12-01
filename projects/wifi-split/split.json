@@ -1,0 +1,162 @@
+{
+  "style": "split",
+  "clips": [
+    {
+      "source": "raw/wifi_increase.mp4",
+      "screen": "raw/wifi_no_camera.mp4",
+      "face": [
+        2322,
+        932,
+        556,
+        616
+      ]
+    },
+    {
+      "source": "raw/wifi_reuslts.mp4",
+      "screen": null,
+      "face": [
+        2322,
+        932,
+        556,
+        616
+      ]
+    }
+  ],
+  "words": "words.json",
+  "output": "Final/wifi-split.mp4",
+  "layout": {
+    "preset": "desk"
+  },
+  "title": {
+    "text": "Bruno's viral WiFi prompt",
+    "start": 0,
+    "duration": 4
+  },
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.08,
+    "pad_after": 0.12,
+    "remove_words": [
+      [
+        0,
+        15
+      ],
+      [
+        48,
+        51
+      ],
+      [
+        120,
+        156
+      ],
+      [
+        176,
+        180
+      ],
+      [
+        186,
+        240
+      ]
+    ],
+    "remove_times": [],
+    "cut_silences": true,
+    "silence_db": -35
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 1,
+    "overrides": {
+      "23": "WiFi",
+      "24": "",
+      "83": "WiFi",
+      "84": "",
+      "173": "WiFi",
+      "174": "",
+      "243": "WiFi",
+      "244": ""
+    },
+    "emphasis": [],
+    "hide": []
+  },
+  "focus": [
+    {
+      "at_word": 16,
+      "cx": 2540,
+      "cy": 320,
+      "w": 640,
+      "note": "Bruno's tweet"
+    },
+    {
+      "at_word": 33,
+      "cx": 2540,
+      "cy": 640,
+      "w": 640,
+      "note": "full prompt reply"
+    },
+    {
+      "at_word": 52,
+      "cx": 1700,
+      "cy": 800,
+      "w": 1250,
+      "note": "T3 Code prompt box"
+    },
+    {
+      "at_word": 60,
+      "cx": 1600,
+      "cy": 520,
+      "w": 1250,
+      "note": "prompt running"
+    },
+    {
+      "at_word": 65,
+      "cx": 1710,
+      "cy": 650,
+      "w": 1150,
+      "note": "my results top"
+    },
+    {
+      "at_word": 85,
+      "cx": 1710,
+      "cy": 1000,
+      "w": 1150,
+      "note": "fixes list"
+    },
+    {
+      "at_word": 105,
+      "cx": 900,
+      "cy": 760,
+      "w": 1300,
+      "note": "Bruno before/after table"
+    },
+    {
+      "at_word": 117,
+      "cx": 900,
+      "cy": 960,
+      "w": 1300,
+      "note": "unlocked 80 MHz"
+    },
+    {
+      "at_word": 157,
+      "cx": 2520,
+      "cy": 520,
+      "w": 760,
+      "note": "replies"
+    },
+    {
+      "at_word": 241,
+      "cx": 2560,
+      "cy": 400,
+      "w": 700,
+      "note": "full prompt reply for CTA"
+    }
+  ],
+  "texts": [],
+  "sfx": [],
+  "music": null,
+  "screen_avoid": [
+    2310,
+    920,
+    580,
+    640
+  ]
+}

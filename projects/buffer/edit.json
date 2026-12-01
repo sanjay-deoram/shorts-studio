@@ -1,0 +1,131 @@
+{
+  "source": "raw/buffer.mp4",
+  "words": "words.json",
+  "output": "Final/buffer.mp4",
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        21,
+        23
+      ],
+      [
+        49,
+        56
+      ],
+      [
+        72,
+        80
+      ],
+      [
+        90,
+        101
+      ]
+    ],
+    "remove_times": [
+      [
+        0,
+        6.0
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "as_spoken",
+    "overrides": {
+      "71": "Buffer",
+      "84": "Claude",
+      "109": "Buffer",
+      "145": "not"
+    },
+    "emphasis": [],
+    "hide": [
+      {
+        "start": 0,
+        "until_word": 11
+      }
+    ]
+  },
+  "texts": [
+    {
+      "text": "IF YOU WANT TO",
+      "at_word": 0,
+      "until_word": 11,
+      "x": 340,
+      "y": 430,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "BE ABLE TO",
+      "at_word": 4,
+      "until_word": 11,
+      "x": 740,
+      "y": 560,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "SCHEDULE",
+      "at_word": 7,
+      "until_word": 11,
+      "x": 540,
+      "y": 1180,
+      "size": 250,
+      "font": "Bricolage Condensed",
+      "color": "#FFFFFF"
+    },
+    {
+      "text": "YOUR SOCIAL MEDIA POSTS",
+      "at_word": 8,
+      "until_word": 11,
+      "x": 540,
+      "y": 1370,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    }
+  ],
+  "overlays": [
+    {
+      "file": "media/buffer.mp4",
+      "at_word": 29,
+      "until_word": 48,
+      "w": 980,
+      "x": 540,
+      "y": 760,
+      "speed": 0.85,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.3
+    }
+  ],
+  "sfx": [
+    {
+      "name": "gazi/gazi_01",
+      "at_word": 0,
+      "vol": 1.17
+    },
+    {
+      "name": "gazi/gazi_03",
+      "at_word": 4,
+      "vol": 1.17
+    },
+    {
+      "name": "gazi/gazi_04",
+      "at_word": 7,
+      "vol": 1.43
+    }
+  ],
+  "music": null
+}
