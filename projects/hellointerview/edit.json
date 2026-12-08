@@ -1,0 +1,195 @@
+{
+  "source": "raw/hellointerview.mp4",
+  "words": "words.json",
+  "output": "Final/hellointerview.mp4",
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        0,
+        10
+      ],
+      [
+        47,
+        47
+      ],
+      [
+        74,
+        75
+      ],
+      [
+        76,
+        83
+      ],
+      [
+        84,
+        92
+      ]
+    ],
+    "remove_times": [
+      [
+        19.0,
+        21.55
+      ],
+      [
+        55.52,
+        57.15
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "as_spoken",
+    "overrides": {
+      "71": "LeetCode"
+    },
+    "emphasis": [],
+    "hide": [
+      {
+        "start": 0,
+        "until_word": 19
+      }
+    ]
+  },
+  "texts": [
+    {
+      "text": "IF YOU WANT TO",
+      "at_word": 11,
+      "until_word": 17,
+      "x": 540,
+      "y": 250,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "BECOME BETTER AT",
+      "at_word": 15,
+      "until_word": 17,
+      "x": 540,
+      "y": 330,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "SYSTEM",
+      "at_word": 18,
+      "until_word": 19,
+      "x": 540,
+      "y": 1200,
+      "size": 250,
+      "font": "Bricolage Condensed",
+      "color": "#FFFFFF"
+    },
+    {
+      "text": "DESIGN",
+      "at_word": 19,
+      "until_word": 19,
+      "x": 540,
+      "y": 1420,
+      "size": 250,
+      "font": "Bricolage Condensed",
+      "color": "#FFFFFF"
+    }
+  ],
+  "overlays": [
+    {
+      "file": "media/system_design.png",
+      "at_word": 18,
+      "until_word": 27,
+      "w": 980,
+      "x": 540,
+      "y": 390,
+      "radius": 34,
+      "shadow": true
+    },
+    {
+      "file": "media/practice.mp4",
+      "at_word": 31,
+      "until_word": 59,
+      "w": 900,
+      "x": 540,
+      "y": 390,
+      "radius": 34,
+      "shadow": true,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.1
+    },
+    {
+      "file": "media/uber_crop.png",
+      "at_word": 69,
+      "until_word": 70,
+      "w": 980,
+      "x": 540,
+      "y": 400,
+      "radius": 34,
+      "shadow": true,
+      "sfx": "gazi/gazi_01",
+      "sfx_vol": 0.9
+    },
+    {
+      "file": "media/ticketmaster_crop.png",
+      "at_word": 70,
+      "until_word": 71,
+      "w": 980,
+      "x": 540,
+      "y": 400,
+      "radius": 34,
+      "shadow": true,
+      "sfx": "gazi/gazi_03",
+      "sfx_vol": 0.9
+    },
+    {
+      "file": "media/leetcode_crop.png",
+      "at_word": 71,
+      "until_word": 73,
+      "w": 980,
+      "x": 540,
+      "y": 400,
+      "radius": 34,
+      "shadow": true,
+      "sfx": "gazi/gazi_01",
+      "sfx_vol": 0.9
+    },
+    {
+      "file": "media/ddia.jpg",
+      "at_word": 125,
+      "until_word": 136,
+      "w": 520,
+      "x": 540,
+      "y": 370,
+      "radius": 34,
+      "shadow": true,
+      "sfx": "gazi/gazi_02",
+      "sfx_vol": 1.0
+    }
+  ],
+  "sfx": [
+    {
+      "name": "gazi/gazi_01",
+      "at_word": 11,
+      "vol": 1.1
+    },
+    {
+      "name": "gazi/gazi_03",
+      "at_word": 15,
+      "vol": 1.1
+    },
+    {
+      "name": "gazi/gazi_04",
+      "at_word": 18,
+      "vol": 1.3
+    }
+  ],
+  "music": null
+}

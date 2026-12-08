@@ -7,6 +7,10 @@ A second, separate format (screen recording as a big card on the macOS wallpaper
 (`.claude/skills/split-screen/`, `tools/split_render.py`, `projects/<name>/split.json`). Only use it when asked;
 nothing below applies to it, and it never changes the standard edit.
 
+A third format (screen recording on the top half, face on the bottom half, captions on the seam; for "without vs
+with" demos from a camera file + an unsynced screen recording) lives in the `/half-split` skill
+(`.claude/skills/half-split/`, `tools/half_render.py`, `projects/<name>/half.json`). Same rule: only when asked.
+
 Vertical short-form videos (YouTube Shorts, Instagram Reels, TikTok) made **for phones**: 1080x1920, 30 fps.
 The goal is edits that feel **human-made**, not "AI-edited". Most visual interest comes from real screen
 recordings, screenshots and text, **not** motion graphics.

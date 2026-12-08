@@ -90,6 +90,7 @@ def main():
     ap.add_argument("--hold-top", type=float, default=1.2)
     ap.add_argument("--hold-end", type=float, default=0.8)
     ap.add_argument("--click", default=None, help="extra button label to click during warm-up (e.g. a popup 'Close')")
+    ap.add_argument("--viewport", default=None, help="CSS viewport WxH (default 1280x800, or the phone size with --mobile)")
     ap.add_argument("--still", action="store_true", help="save a PNG screenshot instead of a video (out should be .png)")
     ap.add_argument("--loaded", action="store_true", help="start recording only once the page is fully loaded")
     ap.add_argument("--sweep-click", type=float, default=0, help="with --sweep: click every N seconds (0 = never)")
@@ -106,7 +107,10 @@ def main():
                          "close the window when done (nothing is recorded)")
     a = ap.parse_args()
 
-    prof = MOBILE if a.mobile else DESKTOP
+    prof = dict(MOBILE if a.mobile else DESKTOP)
+    if a.viewport:   # e.g. 1100x860: a taller window, to fill a squarer card
+        vw_, vh_ = (int(v) for v in a.viewport.lower().split("x"))
+        prof["viewport"] = {"width": vw_, "height": vh_}
     vw, vh, dsf = prof["viewport"]["width"], prof["viewport"]["height"], prof["device_scale_factor"]
     tmp = Path(tempfile.mkdtemp(prefix="siterec_"))
     frames = []

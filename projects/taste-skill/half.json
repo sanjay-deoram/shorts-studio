@@ -1,0 +1,178 @@
+{
+  "style": "half",
+  "source": "raw/taste_cam.mp4",
+  "screen": "raw/taste_screen.mov",
+  "words": "words.json",
+  "output": "Final/taste-skill.mp4",
+  "layout": {
+    "split": 960,
+    "face_crop": [
+      0,
+      820,
+      2160,
+      1920
+    ],
+    "screen_style": "card",
+    "bg": "recordly:tahoe-light",
+    "card_pad": [
+      44,
+      56
+    ],
+    "card_radius": 26,
+    "ring": 10,
+    "ring_rgba": [
+      255,
+      255,
+      255,
+      60
+    ],
+    "bg_blur": 10
+  },
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        0,
+        4
+      ],
+      [
+        25,
+        44
+      ],
+      [
+        63,
+        95
+      ],
+      [
+        116,
+        136
+      ],
+      [
+        189,
+        203
+      ],
+      [
+        225,
+        239
+      ]
+    ],
+    "remove_times": [
+      [
+        63.5,
+        65.38
+      ],
+      [
+        99.35,
+        103.02
+      ],
+      [
+        137.3,
+        138.15
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "lower",
+    "overrides": {
+      "8": "skills",
+      "24": "skill",
+      "53": "without",
+      "30": "i",
+      "38": "i'm",
+      "47": "i'm",
+      "249": "i'd",
+      "97": "here are",
+      "150": "this looks",
+      "156": "way better and"
+    },
+    "emphasis": [],
+    "hide": [],
+    "breaks": [
+      97,
+      103,
+      150,
+      156
+    ]
+  },
+  "caption_style": {
+    "y": 960
+  },
+  "screen_segments": [
+    {
+      "note": "hook: Claude app",
+      "pieces": [
+        [
+          0.5,
+          6
+        ]
+      ],
+      "crop": [
+        1016,
+        620,
+        1500,
+        1333
+      ]
+    },
+    {
+      "note": "prompt without the skill",
+      "at_word": 45,
+      "pieces": [
+        [
+          49,
+          54
+        ]
+      ],
+      "crop": [
+        1016,
+        620,
+        1500,
+        1333
+      ]
+    },
+    {
+      "note": "design 1 (Rainfield), no skill",
+      "at_word": 96,
+      "pieces": [
+        [
+          62,
+          65
+        ],
+        [
+          86,
+          92
+        ]
+      ],
+      "crop": [
+        450,
+        80,
+        2100,
+        1867
+      ]
+    },
+    {
+      "note": "design 2 (Tessmere), Taste skill: slow smooth scroll re-recorded from the real page",
+      "at_word": 137,
+      "file": "media/tessmere_scroll.mp4",
+      "pieces": [
+        [
+          0.3,
+          22.6
+        ]
+      ],
+      "speed": 1.0
+    }
+  ],
+  "texts": [],
+  "sfx": [],
+  "music": null
+}
