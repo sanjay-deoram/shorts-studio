@@ -1,0 +1,183 @@
+{
+  "style": "half",
+  "source": "raw/uiux_cam.mp4",
+  "screen": "projects/ui-ux-pro-max/media/with_scroll.mp4",
+  "words": "words.json",
+  "output": "Final/ui-ux-pro-max.mp4",
+  "layout": {
+    "split": 960,
+    "face_crop": [
+      0,
+      820,
+      2160,
+      1920
+    ],
+    "screen_style": "card",
+    "bg": "recordly:tahoe-light",
+    "card_pad": [
+      44,
+      56
+    ],
+    "card_radius": 26,
+    "ring": 10,
+    "ring_rgba": [
+      255,
+      255,
+      255,
+      60
+    ],
+    "bg_blur": 10
+  },
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        11,
+        26
+      ],
+      [
+        58,
+        60
+      ],
+      [
+        121,
+        121
+      ],
+      [
+        125,
+        144
+      ],
+      [
+        160,
+        164
+      ],
+      [
+        170,
+        171
+      ],
+      [
+        188,
+        193
+      ],
+      [
+        231,
+        246
+      ],
+      [
+        266,
+        285
+      ],
+      [
+        61,
+        61
+      ]
+    ],
+    "remove_times": [
+      [
+        40.3,
+        42.85
+      ],
+      [
+        51.0,
+        51.7
+      ],
+      [
+        114.86,
+        116.18
+      ],
+      [
+        38.85,
+        39.6
+      ],
+      [
+        60.68,
+        61.56
+      ],
+      [
+        63.08,
+        63.8
+      ],
+      [
+        96.0,
+        97.27
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "lower",
+    "overrides": {
+      "3": "skills",
+      "39": "i'm",
+      "83": "i'm",
+      "94": "i'm",
+      "247": "i",
+      "290": "i",
+      "186": "",
+      "120": "impressed with",
+      "122": "",
+      "293": "this"
+    },
+    "emphasis": [],
+    "hide": [],
+    "breaks": [
+      115,
+      120,
+      158,
+      169,
+      185,
+      209,
+      230
+    ]
+  },
+  "caption_style": {
+    "y": 960
+  },
+  "screen_segments": [
+    {
+      "note": "hook + skill intro: GitHub repo, Recordly-style zoom to title then stars (tools/zoom_still.py)",
+      "file": "media/repo_zoom.mp4",
+      "speed": 1.0
+    },
+    {
+      "note": "the prompt",
+      "at_word": 44,
+      "file": "media/prompt.mp4",
+      "speed": 1.0
+    },
+    {
+      "note": "WITH the skill (Neon Tide), slow scroll",
+      "at_word": 63,
+      "file": "media/with_scroll.mp4",
+      "pieces": [
+        [
+          0,
+          19.7
+        ]
+      ]
+    },
+    {
+      "note": "WITHOUT the skill (Neon Shores), slow scroll",
+      "at_word": 145,
+      "file": "media/without_scroll.mp4",
+      "pieces": [
+        [
+          0,
+          25.6
+        ]
+      ]
+    }
+  ],
+  "texts": [],
+  "sfx": [],
+  "music": null
+}

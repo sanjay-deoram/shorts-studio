@@ -56,6 +56,16 @@ project; `pieces` default to the whole clip, `crop` to the full frame), at `"spe
 Size `--scroll-time` to the segment's length (printed by the render) and use a ~1.28 viewport so the card fills
 the top half (the default 1280x800 makes a short, wide card).
 
+**When they name the skill, zoom into its GitHub repo like Recordly/Cap (user preference, 2026-12-08).** Show the
+repo page, glide a macOS cursor to the repo title and zoom in as the skill's name is spoken, then pan/zoom to the
+**Star count** and click it. Built with `tools/zoom_still.py` from a 2x still (no live recording needed):
+`zoom_still.py capture <repo-url> media/repo.png --box 'title=strong[itemprop="name"] a'` (GitHub's Star button
+has no stable selector: read its box off the PNG and add `"star_btn": [x, y, w, h]` in CSS px to `repo.json`),
+then a spec like `projects/ui-ux-pro-max/media/repo_zoom.json` (camera keys with `zoom` 2.8 / 3.2, cursor keys,
+`clicks`, `cursor_px` 30, tip just under each target so it doesn't cover the number) and
+`zoom_still.py render media/repo_zoom.json media/repo_zoom.mp4`. Time the keys to the spoken words (edited
+timeline); give the segment `"file": "media/repo_zoom.mp4"`, `"speed": 1`.
+
 Typical story for a "without vs with" video:
 1. Hook ("trying different Claude skills so you don't have to") → the Claude app / tool.
 2. "here I'm going to design a website without the skill" → the prompt in the box (find the stretch where the
@@ -86,6 +96,12 @@ Captions automatically break before each segment change, so a caption never span
    way better"). Re-transcribe that source stretch alone for exact times and cut with `remove_times`.
 6. **Final**: `.venv/bin/python tools/half_render.py render <name>` → `Final/<name>.mp4` (H.264 CRF 17, AAC 192k,
    -14 LUFS).
+
+## Thumbnail (user preference, 2026-12-08)
+Same look as the video's top half, not the standard wall-colour thumbnail: blurred Recordly `tahoe-light` wallpaper,
+the white-box title (TikTok Sans Caption 60, one line, y ≈ 200), the screenshot as the same rounded card with frosted
+ring + soft shadow (~900 px wide), then a hard seam to the face (camera frame cropped in on head + shoulders, the
+frame the user picks). Template: `projects/ui-ux-pro-max/build/thumb.py` (imports `card_assets` from half_render).
 
 ## half.json
 ```jsonc
