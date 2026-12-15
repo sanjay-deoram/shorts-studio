@@ -1,6 +1,6 @@
 """Thumbnail for emil-skill, same half-split look as ui-ux-pro-max (wallpaper, white-box title, rounded card,
 wallpaper, the white-box title on it, the screenshot as the same rounded card with a frosted ring and soft shadow,
-then a hard seam to the face; face = source 9.6 s, screenshot = the "after" site hero)."""
+then a hard seam to the face; face = source 9.200 s (the video's 0:00), screenshot = the "after" site hero)."""
 import sys
 from pathlib import Path
 
