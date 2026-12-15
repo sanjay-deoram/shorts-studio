@@ -1,6 +1,6 @@
 """Command-chip clip for "number one / two / three" moments (Emil Kowalski / aiforui.dev style).
 
-A dark rounded card with a mono `$ /tip-1 emil-kowalski-skill [1/3]`: fades up out of a blur (ease-out quint,
+A dark-grey rounded card (`--style ink` = a solid black block like the captions) with a mono `$ /tip-1 emil-kowalski-skill [1/3]`: fades up out of a blur (ease-out quint,
 0.35 s), types the command at 35 ms a letter with a block caret, holds, then blur-fades out. Writes a
 transparent .mov (qtrle) the width of the frame; place it with a `clips` entry in edit.json / half.json.
 
@@ -25,7 +25,8 @@ def ease(u):                          # ~cubic-bezier(.23, 1, .32, 1)
     return 1 - (1 - u) ** 5
 
 
-def chip(cmd, count, out, hold=3.1, width_chars=None, enter=0.35, exit_=0.15, type_at=0.25, per_char=0.035):
+def chip(cmd, count, out, hold=3.1, width_chars=None, enter=0.35, exit_=0.15, type_at=0.25, per_char=0.035,
+         style="card"):
     f = ImageFont.truetype(str(FONT), SIZE)
     cw = f.getlength("M")
     typed_w = cw * (max(len(cmd), width_chars or 0) + 1.6)        # room for the caret
@@ -37,12 +38,15 @@ def chip(cmd, count, out, hold=3.1, width_chars=None, enter=0.35, exit_=0.15, ty
     box = [x0, CARD_TOP, x0 + card_w, CARD_TOP + card_h]
 
     base = Image.new("RGBA", (W, CH), (0, 0, 0, 0))
-    sh = Image.new("RGBA", (W, CH), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([box[0], box[1] + 20, box[2], box[3] + 20], R, fill=(0, 0, 0, 115))
-    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(25)))
     d = ImageDraw.Draw(base)
-    d.rounded_rectangle(box, R, fill=(22, 22, 22, 225))
-    d.rounded_rectangle(box, R, outline=(255, 255, 255, 26), width=2)
+    if style == "card":   # dark-grey rounded card with a hairline and soft shadow
+        sh = Image.new("RGBA", (W, CH), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle([box[0], box[1] + 20, box[2], box[3] + 20], R, fill=(0, 0, 0, 115))
+        base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(25)))
+        d.rounded_rectangle(box, R, fill=(22, 22, 22, 225))
+        d.rounded_rectangle(box, R, outline=(255, 255, 255, 26), width=2)
+    else:                 # ink: solid black, square corners, like the captions
+        d.rectangle(box, fill=(0, 0, 0, 255))
     ty = CARD_TOP + PADY
     d.text((x0 + PADX, ty), "$", font=f, fill=(255, 255, 255, 128))
     d.text((box[2] - PADX - count_w, ty), count, font=f, fill=(255, 255, 255, 128))
@@ -100,5 +104,6 @@ if __name__ == "__main__":
     ap.add_argument("out")
     ap.add_argument("--hold", type=float, default=3.1)
     ap.add_argument("--width-chars", type=int, default=None)
+    ap.add_argument("--style", choices=["ink", "card"], default="card")
     a = ap.parse_args()
-    chip(a.cmd, a.count, a.out, a.hold, a.width_chars)
+    chip(a.cmd, a.count, a.out, a.hold, a.width_chars, style=a.style)

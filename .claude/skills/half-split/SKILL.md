@@ -14,7 +14,7 @@ What carries over from the standard edit (same code; half_render imports `Timeli
   cut_breaths). Verify with `ffmpeg -i Final/<name>.mp4 -af silencedetect=n=-30dB:d=0.1 -f null -`
   (one ~0.10 s blip between words is fine).
 - **Captions (2026-12-14): ink blocks**, white Geist on a solid black block, same as CLAUDE.md:
-  `"caption_style": {"y": 960, "font": "Geist Caption", "size": 62, "color": "#FFFFFF", "box": "#000000", "box_pad": 16}`.
+  `"caption_style": {"y": 960, "font": "Geist Caption", "size": 66, "color": "#FFFFFF", "box": "#000000", "box_pad": 16}`.
   **Numbered tips** ("number one / two / three") get the command chip from CLAUDE.md (`tools/tip_chip.py`,
   `clips` entry at `"y": 1040`, centered under the seam captions). Template: `projects/emil-skill/half.json`.
   Extra images that "pop onto the screen" over the top card go in `clips` too (3-frame scale-in .mov held with

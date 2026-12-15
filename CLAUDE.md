@@ -19,7 +19,7 @@ recordings, screenshots and text, **not** motion graphics.
 
 ### Captions: ink blocks (user's pick, 2026-12-14, from the spacexsi.com look; replaces the TikTok outline style)
 - White **Geist** (medium) on a **solid black block**, square corners, no outline:
-  `"caption_style": {"font": "Geist Caption", "size": 62, "color": "#FFFFFF", "box": "#000000", "box_pad": 16}`
+  `"caption_style": {"font": "Geist Caption", "size": 66, "color": "#FFFFFF", "box": "#000000", "box_pad": 16}`
   (plus `"y"` for the format). Put this in every new edit.json / half.json. Without `box` the renderer falls back
   to the old TikTok Sans outline style (`TikTok Sans Caption` 80, outline 5), which older projects still use.
 - **3 words max on screen at a time.** A chunk also ends early at a natural phrase break (end of sentence or comma) or a pause.
@@ -34,7 +34,8 @@ recordings, screenshots and text, **not** motion graphics.
 
 ### Numbered tips: command chip on "one / two / three" (user's pick, 2026-12-14)
 When the user counts tips/tricks/steps out loud ("number one is…", "number two…"), show a **command chip** on
-each number word: a dark rounded card (Emil Kowalski / aiforui.dev style) with mono text
+each number word: the **dark-grey rounded card from prototype #4** (Emil Kowalski / aiforui.dev style;
+user, 2026-12-14: the chip stays grey even though the captions are black blocks; `--style ink` = a black block) with mono text
 `$ /tip-1 emil-kowalski-skill [1/3]`: the tip's name in kebab-case, the count on the right. It fades up out of
 a blur (0.35 s, ease-out quint), types the command at 35 ms a letter with a block caret, holds ~3 s, then
 blur-fades out. Centered horizontally, just under the captions.
@@ -169,7 +170,7 @@ Always run the tools with `.venv/bin/python` from the repo root.
                 "overrides": { "18": "Claude" },   // word index -> replacement text ("" hides the word)
                 "emphasis": [42],                   // word indices drawn in yellow serif italic
                 "hide": [{ "start": 0, "until_word": 6 }] },  // no captions here (e.g. intro)
-  "caption_style": { "font": "Geist Caption", "size": 62, "box": "#000000", "box_pad": 16, "y": 1280 },
+  "caption_style": { "font": "Geist Caption", "size": 66, "box": "#000000", "box_pad": 16, "y": 1280 },
                                                     // overrides of CAPTION_STYLE in render.py; "box" = ink-block captions
   "clips": [ { "file": "media/chip1.mov", "at_word": 32, "x": 0, "y": 1040 } ],
                                                     // transparent .mov overlays (tip chips, pop-ups), top-left x/y;
