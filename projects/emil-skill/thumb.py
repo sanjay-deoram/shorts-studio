@@ -1,6 +1,6 @@
 """Thumbnail for emil-skill, same half-split look as ui-ux-pro-max (wallpaper, white-box title, rounded card,
 wallpaper, the white-box title on it, the screenshot as the same rounded card with a frosted ring and soft shadow,
-then a hard seam to the face; face = source 9.200 s (the video's 0:00), screenshot = the "after" site hero)."""
+then a hard seam to the face; face = source 11.21 s (the video's 0:02), full-width crop (less zoom), screenshot = the "after" site hero)."""
 import sys
 from pathlib import Path
 
@@ -38,7 +38,7 @@ top_h = cy_card + ch + PAD_BELOW
 
 # face: camera frame cropped in on head + shoulders, head (hair) top a little under the seam
 src = Image.open(B + "thumb_face.png").convert("RGB")
-CROP_X, CROP_W, HEAD_TOP_ORIG = 210, 1500, 1380
+CROP_X, CROP_W, HEAD_TOP_ORIG = 0, 2000, 1380
 s = W / CROP_W
 head_y = top_h + 30
 y0 = HEAD_TOP_ORIG - head_y / s
