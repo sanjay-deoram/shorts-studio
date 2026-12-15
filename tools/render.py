@@ -232,6 +232,25 @@ class Timeline:
         return start, min(end, self.duration)
 
 
+# ---------------------------------------------------------------- transparent clips (tip chips, pop-ups)
+def add_clips(edit, tl, pdir, cur, inputs, fc, n_in):
+    """`clips`: transparent .mov overlays (e.g. tools/tip_chip.py), placed by their top-left `x`, `y` and timed with
+    at_word/offset. With until_word / end / duration the last frame is held until then and cut; otherwise the
+    clip plays once. Returns (label, n_in)."""
+    for k, cl in enumerate(edit.get("clips", [])):
+        f = Path(cl["file"])
+        f = f if f.is_absolute() else pdir / f
+        st, en = tl.resolve(cl, default_dur=0)
+        inputs += ["-i", str(f)]
+        chain = f"[{n_in}:v]fps={FPS},format=rgba"
+        if en > st:
+            chain += f",tpad=stop_mode=clone:stop_duration={en - st + 1:.2f},trim=duration={en - st:.3f}"
+        fc.append(chain + f",setpts=PTS-STARTPTS+{st:.3f}/TB[cl{k}]")
+        fc.append(f"[{cur}][cl{k}]overlay={cl.get('x', 0)}:{cl.get('y', 0)}:eof_action=pass[clo{k}]")
+        cur, n_in = f"clo{k}", n_in + 1
+    return cur, n_in
+
+
 # ---------------------------------------------------------------- captions (ASS)
 def build_ass(edit, tl, path):
     cs = dict(CAPTION_STYLE, **edit.get("caption_style", {}))
@@ -245,8 +264,12 @@ def build_ass(edit, tl, path):
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: Cap,{cs['font']},{cs['size']},{ass_color(cs['color'])},&H000000FF,{ass_color(cs['outline_color'])},"
-        f"&H96000000,0,0,0,0,100,100,0,0,1,{cs['outline']},{cs['shadow']},5,70,70,0,1",
+        # "box": a solid block behind each caption (BorderStyle 3, padded by box_pad) instead of an outline
+        (f"Style: Cap,{cs['font']},{cs['size']},{ass_color(cs['color'])},&H000000FF,{ass_color(cs['box'])},"
+         f"{ass_color(cs['box'])},0,0,0,0,100,100,{cs.get('spacing', 0)},0,3,{cs.get('box_pad', 16)},0,5,70,70,0,1"
+         if cs.get("box") else
+         f"Style: Cap,{cs['font']},{cs['size']},{ass_color(cs['color'])},&H000000FF,{ass_color(cs['outline_color'])},"
+         f"&H96000000,0,0,0,0,100,100,0,0,1,{cs['outline']},{cs['shadow']},5,70,70,0,1"),
         f"Style: Txt,{cs['font']},{cs['size']},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,4,0,5,40,40,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
@@ -449,6 +472,7 @@ def render(name, preview=False):
         if ov.get("sfx_out"):
             sfx_items.append({"name": ov["sfx_out"], "start": max(0, end - 0.12), "vol": ov.get("sfx_vol", 1.0)})
 
+    cur, n_in = add_clips(edit, tl, pdir, cur, inputs, fc, n_in)
     # re-write captions if overlay labels added texts
     build_ass(edit, tl, build / "captions.ass")
     final_v = "vout"

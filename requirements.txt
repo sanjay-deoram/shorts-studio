@@ -6,3 +6,4 @@ fonttools
 demucs
 soundfile
 rembg[cpu]
+brotli

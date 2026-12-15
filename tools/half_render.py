@@ -246,8 +246,9 @@ def render(name, preview=False):
     labels = tparts
     fc.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[top]")
     fc.append("[top][bot]vstack=inputs=2[base]")
+    cur, n_in = R.add_clips(cfg, tl, pdir, "base", inputs, fc, n_in)   # tip chips, reference pop-ups
     scale = ",scale=540:960" if preview else ""
-    fc.append(f"[base]ass=captions.ass:fontsdir=fonts{scale}[vout]")
+    fc.append(f"[{cur}]ass=captions.ass:fontsdir=fonts{scale}[vout]")
 
     # ---- audio: voice + sfx + music
     amix = ["[voicefx]"]

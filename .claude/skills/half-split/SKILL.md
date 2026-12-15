@@ -13,7 +13,13 @@ What carries over from the standard edit (same code; half_render imports `Timeli
 - **Zero dead air** cut settings (silence -30 dB, 0.12 s min, pads 0.04/0.07, overlap 0.06, drop_quiet,
   cut_breaths). Verify with `ffmpeg -i Final/<name>.mp4 -af silencedetect=n=-30dB:d=0.1 -f null -`
   (one ~0.10 s blip between words is fine).
-- **Captions**: TikTok Sans Caption 80, white with black outline, 3 words max, no punctuation, hard cuts,
+- **Captions (2026-12-14): ink blocks**, white Geist on a solid black block, same as CLAUDE.md:
+  `"caption_style": {"y": 960, "font": "Geist Caption", "size": 62, "color": "#FFFFFF", "box": "#000000", "box_pad": 16}`.
+  **Numbered tips** ("number one / two / three") get the command chip from CLAUDE.md (`tools/tip_chip.py`,
+  `clips` entry at `"y": 1040`, centered under the seam captions). Template: `projects/emil-skill/half.json`.
+  Extra images that "pop onto the screen" over the top card go in `clips` too (3-frame scale-in .mov held with
+  `until_word`; see `projects/emil-skill/make_refpops.py`).
+- Older projects: TikTok Sans Caption 80, white with black outline, 3 words max, no punctuation, hard cuts,
   `overrides` for mishearings ("Cloud" → "Claude", "scales" → "skills"). Position: **y = 960**, the seam
   between the two halves. **All lowercase** (user preference, 2026-12-04): `"case": "lower"` plus overrides
   turning "I", "I'm", "I'll", "I'd" into lowercase (render.py's "lower" keeps a capital I).
@@ -24,6 +30,51 @@ What carries over from the standard edit (same code; half_render imports `Timeli
 - Retakes: keep the last complete take. Flubs and "no, let me redo that" cues get cut.
 
 Not used here (unless asked): gazi intro words, popups, SFX, music.
+
+## Standing defaults: always do these without being asked (user, 2026-12-09)
+"You know the drill" means all of this. The user should never have to repeat it:
+- **Remove every silence** (zero-dead-air settings above), **overlap the cuts** (`overlap` 0.06 crossfade, so each
+  phrase starts right on the tail of the last: "sounds like I'm immediately talking"), **cut breaths and gasps**
+  (`cut_breaths`, plus `drop_quiet`).
+- **Flubs: listen for the user's own cue words** and cut from the start of the flubbed sentence through the cue:
+  "scratch that", "screw that", "sorry", "forget what I just said", "let me redo that", "I messed up", "again".
+  Also cut stammered restarts ("now let's go ahead, now let's go ahead") and keep the last complete take. Use
+  `project.py`-style retake hints that `half_render.py new` prints. On impeccable: `[19,54]` (two false starts),
+  `[94,103]`, `[138,145]` ("look a lot more better / look scratch that"), `[167,175]` ("description scratch that").
+- **No screen recording given? Record it yourself.** When the user gives URLs (often `localhost:<port>` dev servers
+  for "without" / "with the skill"), record each with `tools/cursor_zoom.py` (below), lined up to the words that
+  talk about it. Every segment gets its own `"file"` and `"speed": 1`; `half.json`'s `screen` can point at any one.
+- **The "without" and "with" sites scroll the FULL page, hero to footer** (user, 2026-12-09: "users need to see
+  how it looks"). One steady scroll per segment: `"scroll": [{"t": 1.6, "to": <segment end - 0.3>, "y": "bottom",
+  "ease": "cruise"}]` (constant speed, short ease in/out). Do the headline zoom first (~1.5 s), then scroll;
+  later zooms happen *while* scrolling, never by stopping the scroll.
+- **When the user names the skill, show the skill's own website** (e.g. https://impeccable.style/) live: zoom on its
+  logo/name, scroll, and later click its install/CTA button when they say "apply the skill", and its GitHub stars
+  when they say "link in the comments".
+- **Subtle Cap/Recordly cursor animations on every screen segment** (below): a macOS cursor that glides, eased
+  zoom-ins (1.3-2.0x) on what is being talked about, follow-the-cursor camera, click press + ripple. Subtle: one
+  zoom per sentence at most, zoomed out again while scrolling.
+- Before the final: re-transcribe the preview and read it, list the captions, check frames at every segment start.
+
+## Cap/Recordly-style cursor zoom on LIVE pages: `tools/cursor_zoom.py` (2026-12-09)
+`zoom_still.py` works on a still; `cursor_zoom.py` does the same on a live take, so hover effects, scroll-triggered
+reveals and page animations play for real. One JSON spec per clip (`projects/<name>/media/<clip>.json`):
+```
+.venv/bin/python tools/cursor_zoom.py record projects/<name>/media/w4002.json            # live take -> w4002.take/
+.venv/bin/python tools/cursor_zoom.py render projects/<name>/media/w4002.json projects/<name>/media/w4002.mp4
+```
+Spec keys (see the tool's docstring): `url`, `viewport` `[1100, 860]` (fills the card), `duration` (segment
+length + ~0.3 s), `boxes` (CSS selectors, page coords), `manual_boxes` (`[x, y, w, h]` read off a 2x still for things
+with no selector), `scroll` (`{"t", "to", "y"}` eases scrollY), `cursor` (`{"t", "to", "at": [x, y] | box, "ax",
+"ay"}`, viewport px), `clicks` (drawn only; `real_clicks: true` clicks for real), `camera` (`{"t", "to", "zoom",
+"at": "cursor" | box | [x, y]}`), `follow_lag` 0.22. Templates: `projects/impeccable/media/*.json`
+(`imp_intro` logo zoom + scroll, `imp_apply` click Install, `imp_outro` GitHub stars, `w4000`/`w4002` page
+scroll with zooms on the headline / animations / features).
+
+Timing: build `half.json` cuts first, then print each kept word's edited time (`Timeline.map(word.start)`, see
+`render()` in half_render) and put the zoom/click keys on the words ("typography" → zoom on the h1, "apply" →
+click). Get section offsets with a quick Playwright `getBoundingClientRect()` pass so scroll targets land on the
+section being named ("even the features" → scrolled to `#features`).
 
 ## Layout
 - 1080x1920. Top `layout.split` px (default 960) = screen; the rest = face.

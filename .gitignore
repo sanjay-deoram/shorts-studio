@@ -15,3 +15,6 @@ projects/*/fontvars/fonts
 
 # saved browser logins for record_site.py --profile (never commit)
 .browser-profile/
+
+# cursor_zoom.py live takes (frames + log; re-record from the spec)
+projects/*/media/*.take/

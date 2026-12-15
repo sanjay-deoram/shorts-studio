@@ -1,0 +1,5 @@
+{"url": "http://localhost:5174", "viewport": [1100, 860], "duration": 2.8, "cursor_px": 24,
+ "boxes": {"h1": "h1"},
+ "cursor": [{"t": 0, "at": [760, 600]}, {"t": 0.1, "to": 0.7, "at": "h1", "ax": 0.6, "ay": 0.85}, {"t": 1.2, "to": 2.2, "at": [700, 520]}],
+ "camera": [{"t": 0, "zoom": 1}, {"t": 0.15, "to": 0.75, "zoom": 1.3, "at": "h1"}, {"t": 1.0, "to": 1.6, "zoom": 1}],
+ "scroll": [{"t": 1.0, "to": 2.65, "y": "bottom", "ease": "cruise"}]}

@@ -1,0 +1,5 @@
+{"url": "http://localhost:5173", "viewport": [1100, 860], "duration": 2.6, "cursor_px": 24,
+ "boxes": {"h1": "h1"},
+ "cursor": [{"t": 0, "at": [700, 520]}, {"t": 0.2, "to": 1.0, "at": [560, 470]}],
+ "camera": [{"t": 0, "zoom": 1}],
+ "scroll": [{"t": 1.1, "to": 2.5, "y": 1000, "ease": "cruise"}]}

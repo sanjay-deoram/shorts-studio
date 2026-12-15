@@ -17,8 +17,11 @@ recordings, screenshots and text, **not** motion graphics.
 
 ## The style (non-negotiable unless the user says otherwise in this conversation)
 
-### Captions: TikTok style
-- White text with a black stroke outline (`TikTok Sans Caption` = TikTok Sans Bold, size 80, outline 5, small shadow).
+### Captions: ink blocks (user's pick, 2026-12-14, from the spacexsi.com look; replaces the TikTok outline style)
+- White **Geist** (medium) on a **solid black block**, square corners, no outline:
+  `"caption_style": {"font": "Geist Caption", "size": 62, "color": "#FFFFFF", "box": "#000000", "box_pad": 16}`
+  (plus `"y"` for the format). Put this in every new edit.json / half.json. Without `box` the renderer falls back
+  to the old TikTok Sans outline style (`TikTok Sans Caption` 80, outline 5), which older projects still use.
 - **3 words max on screen at a time.** A chunk also ends early at a natural phrase break (end of sentence or comma) or a pause.
 - **No punctuation:** no periods, commas or dashes (and no ? or !). Apostrophes stay (`it's`, `you'll`).
   Hyphenated words become two words.
@@ -28,6 +31,20 @@ recordings, screenshots and text, **not** motion graphics.
 - Fix misheard words with `captions.overrides` (Whisper often hears "Claude" as "Cloud"). Always check the transcript for this.
 - Optional emphasis word (only when the user asks, or for the intro): yellow `#F5D90A` italic `Instrument Serif`,
   inline in the caption (`captions.emphasis`). This is the "weird text for certain words" look from the reference.
+
+### Numbered tips: command chip on "one / two / three" (user's pick, 2026-12-14)
+When the user counts tips/tricks/steps out loud ("number one is…", "number two…"), show a **command chip** on
+each number word: a dark rounded card (Emil Kowalski / aiforui.dev style) with mono text
+`$ /tip-1 emil-kowalski-skill [1/3]`: the tip's name in kebab-case, the count on the right. It fades up out of
+a blur (0.35 s, ease-out quint), types the command at 35 ms a letter with a block caret, holds ~3 s, then
+blur-fades out. Centered horizontally, just under the captions.
+- Make one clip per tip, all the same width (`--width-chars` = the longest command):
+  `.venv/bin/python tools/tip_chip.py "/tip-1 emil-kowalski-skill" "[1/3]" projects/<name>/media/chip1.mov --width-chars 26`
+- Place each with a `clips` entry on the number word: `{"file": "media/chip1.mov", "at_word": 32, "x": 0, "y": 1040}`
+  (y = card top - 60; 1040 puts the card right under seam captions at y=960. For bottom-third captions at
+  y=1280 use y ≈ 1360.)
+- Use the same Geist/mono look and blur-in motion for any other callout; no pops or bounces. No SFX on the chip
+  unless asked.
 
 ### Website mentions: screen-recording popup
 When the user says to show a website, record a real browser loading it and scrolling
@@ -108,8 +125,9 @@ Setup on a fresh clone: `uv venv --python 3.12 .venv && uv pip install --python 
 - `ffmpeg` (with libass) does all compositing. Python 3.12 venv at `.venv/` (`mlx-whisper`, `playwright` +
   Chromium, `pillow`, `numpy`, `fonttools`). `yt-dlp` for downloading references the user links.
 - Whisper model: `mlx-community/whisper-large-v3-turbo`, runs locally on Apple Silicon. The prompt keeps fillers (um/uh).
-- Fonts in `assets/fonts/` (all OFL): TikTok Sans Caption (700), TikTok Sans Heavy (900), Instrument Serif Italic,
-  Rubik Glitch, Syne Display, Montserrat Caption (fallback).
+- Fonts in `assets/fonts/` (all OFL): Geist Caption (Geist 500, captions), Plex Mono Chip (IBM Plex Mono 500,
+  tip chips), TikTok Sans Caption (700), TikTok Sans Heavy (900), Instrument Serif Italic, Rubik Glitch,
+  Syne Display, Montserrat Caption (fallback).
 - HyperFrames skills are available for when the user explicitly wants designed motion graphics. Don't use them
   for the standard edit.
 
@@ -151,7 +169,11 @@ Always run the tools with `.venv/bin/python` from the repo root.
                 "overrides": { "18": "Claude" },   // word index -> replacement text ("" hides the word)
                 "emphasis": [42],                   // word indices drawn in yellow serif italic
                 "hide": [{ "start": 0, "until_word": 6 }] },  // no captions here (e.g. intro)
-  "caption_style": { "size": 80, "y": 1280 },       // optional overrides of CAPTION_STYLE in render.py
+  "caption_style": { "font": "Geist Caption", "size": 62, "box": "#000000", "box_pad": 16, "y": 1280 },
+                                                    // overrides of CAPTION_STYLE in render.py; "box" = ink-block captions
+  "clips": [ { "file": "media/chip1.mov", "at_word": 32, "x": 0, "y": 1040 } ],
+                                                    // transparent .mov overlays (tip chips, pop-ups), top-left x/y;
+                                                    // until_word/duration holds the last frame until then
   "texts": [ { "text": "LET ME", "at_word": 0, "until_word": 6, "x": 760, "y": 520, "size": 64,
                "font": "TikTok Sans Heavy", "color": "#FFFFFF", "outline": 0, "italic": false, "anim": null } ],
   "overlays": [ { "file": "media/site.mp4", "at_word": 20, "until_word": 26,

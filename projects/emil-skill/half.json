@@ -1,0 +1,195 @@
+{
+  "style": "half",
+  "source": "raw/emil_cam.mp4",
+  "screen": "projects/emil-skill/media/before.mp4",
+  "words": "words.json",
+  "output": "Final/emil-skill.mp4",
+  "layout": {
+    "split": 960,
+    "face_crop": [
+      0,
+      780,
+      2160,
+      1920
+    ],
+    "screen_style": "card",
+    "bg": "recordly:tahoe-light",
+    "card_pad": [
+      44,
+      56
+    ],
+    "card_radius": 26,
+    "ring": 10,
+    "ring_rgba": [
+      255,
+      255,
+      255,
+      60
+    ],
+    "bg_blur": 10
+  },
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        0,
+        16
+      ],
+      [
+        45,
+        56
+      ],
+      [
+        121,
+        202
+      ],
+      [
+        212,
+        232
+      ]
+    ],
+    "remove_times": [
+      [
+        33.28,
+        33.7
+      ],
+      [
+        39.4,
+        39.86
+      ],
+      [
+        42.72,
+        43.18
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true,
+    "keep_times": [
+      [
+        10.8,
+        13.2
+      ]
+    ]
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "lower",
+    "overrides": {
+      "19": "i",
+      "34": "i",
+      "37": "emil",
+      "111": "i",
+      "206": "i",
+      "238": "i",
+      "266": "i'll",
+      "66": "i'll",
+      "147": "",
+      "58": "this",
+      "84": "give the",
+      "105": "into one",
+      "114": "this"
+    },
+    "emphasis": [],
+    "hide": [],
+    "breaks": [
+      85,
+      240,
+      256,
+      274
+    ]
+  },
+  "caption_style": {
+    "y": 960,
+    "font": "Geist Caption",
+    "size": 62,
+    "color": "#FFFFFF",
+    "box": "#000000",
+    "box_pad": 16
+  },
+  "screen_segments": [
+    {
+      "note": "before: localhost:5174",
+      "file": "media/before.mp4",
+      "speed": 1.0
+    },
+    {
+      "note": "after (hook): localhost:5173",
+      "at_word": 26,
+      "file": "media/after_hook.mp4",
+      "speed": 1.0
+    },
+    {
+      "note": "emil kowalski skills repo: title zoom, stars click, install",
+      "at_word": 31,
+      "file": "media/emil_repo.mp4",
+      "speed": 1.0
+    },
+    {
+      "note": "reference image (Mobbin SpaceXSI)",
+      "at_word": 75,
+      "file": "media/ref.mp4",
+      "speed": 1.0
+    },
+    {
+      "note": "after: full scroll on 'combine it into one website'",
+      "at_word": 101,
+      "file": "media/after_full.mp4",
+      "speed": 1.0
+    },
+    {
+      "note": "canvasui wireframe object: title, Copy for AI, presets, scroll",
+      "at_word": 203,
+      "file": "media/canvas.mp4",
+      "speed": 1.0
+    }
+  ],
+  "texts": [],
+  "sfx": [],
+  "music": null,
+  "clips": [
+    {
+      "note": "ref 2 pops on 'websites'",
+      "file": "media/pop_ref2.mov",
+      "at_word": 87,
+      "until_word": 100,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "note": "ref 3 pops on 'components'",
+      "file": "media/pop_ref3.mov",
+      "at_word": 93,
+      "until_word": 100,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "note": "tip chip on 'one'",
+      "file": "media/chip1.mov",
+      "at_word": 32,
+      "x": 0,
+      "y": 1040
+    },
+    {
+      "note": "tip chip on 'two'",
+      "file": "media/chip2.mov",
+      "at_word": 76,
+      "x": 0,
+      "y": 1040
+    },
+    {
+      "note": "tip chip on 'three'",
+      "file": "media/chip3.mov",
+      "at_word": 204,
+      "x": 0,
+      "y": 1040
+    }
+  ]
+}
