@@ -121,6 +121,29 @@ def detect_silences(src, db, min_dur):
     return [[s, e] for s, e in zip(starts, ends)]
 
 
+def detect_silences_rms(src, db, min_dur, win=0.02):
+    """Like detect_silences, but on 20 ms RMS loudness instead of sample peaks, so room-noise spikes
+    don't break a pause into pieces too short to cut (cuts.silence_mode = "rms")."""
+    w, env = loudness_env(src, win=win)
+    out, run = [], None
+    for i, v in enumerate(list(env) + [0.0]):
+        if v < db and run is None:
+            run = i
+        elif v >= db and run is not None:
+            if (i - run) * w >= min_dur:
+                out.append([run * w, i * w])
+            run = None
+    return out
+
+
+def find_silences(src, c):
+    """Silences to cut, per the edit's cuts settings (peak-based ffmpeg silencedetect, or RMS)."""
+    if not c.get("cut_silences", True):
+        return []
+    fn = detect_silences_rms if c.get("silence_mode") == "rms" else detect_silences
+    return fn(src, c.get("silence_db", -35), c.get("silence_min", c["max_gap"]))
+
+
 CLEAN_RE =re.compile(r"[^\w'’\s?!]")
 
 
@@ -176,6 +199,17 @@ class Timeline:
                     if b < e:
                         nk.append([b, e])
             keep = [k for k in nk if k[1] - k[0] > 0.04]
+        # silence_mode "rms": Whisper often ends a word before its tail fades ("screens" -> "screen").
+        # Let each piece run on until the audio really drops below silence_db (max 0.25 s, never into the next piece).
+        if env is not None and c.get("silence_mode") == "rms":
+            win, db = env
+            thr = float(c.get("silence_db", -35))
+            for k in range(len(keep)):
+                lim = min(keep[k][1] + 0.25, keep[k + 1][0] if k + 1 < len(keep) else src_dur)
+                t = keep[k][1]
+                while t + win <= lim and int(t / win) < len(db) and db[int(t / win)] >= thr:
+                    t += win
+                keep[k][1] = t
         # cuts.drop_quiet: drop leftover pieces with no speech in them (room-tone blips between silences)
         if env is not None and c.get("drop_quiet"):
             win, db = env
@@ -365,10 +399,10 @@ def render(name, preview=False):
     src = src if src.is_absolute() else ROOT / src
     (sw, sh), src_dur, _ = probe(src)
     c = edit["cuts"]
-    sil = detect_silences(src, c.get("silence_db", -35), c.get("silence_min", c["max_gap"])) if c.get("cut_silences", True) else []
+    sil = find_silences(src, c)
     if c.get("cut_breaths"):
         sil = sil + [[a - c["pad_after"], b + c["pad_before"]] for a, b in detect_breaths(src, c)]
-    tl = Timeline(edit, words, src_dur, sil, loudness_env(src) if c.get("drop_quiet") else None)
+    tl = Timeline(edit, words, src_dur, sil, loudness_env(src) if (c.get("drop_quiet") or c.get("silence_mode") == "rms") else None)
     build = pdir / "build"
     build.mkdir(exist_ok=True)
     fonts_link = build / "fonts"

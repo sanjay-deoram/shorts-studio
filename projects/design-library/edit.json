@@ -1,0 +1,225 @@
+{
+  "source": "raw/design_library.mp4",
+  "words": "words.json",
+  "output": "Final/design-library.mp4",
+  "cuts": {
+    "max_gap": 2.0,
+    "pad_before": 0.03,
+    "pad_after": 0.05,
+    "remove_words": [
+      [
+        0,
+        16
+      ],
+      [
+        56,
+        65
+      ],
+      [
+        94,
+        101
+      ],
+      [
+        128,
+        148
+      ]
+    ],
+    "remove_times": [],
+    "cut_silences": true,
+    "silence_db": -36,
+    "silence_min": 0.08,
+    "overlap": 0.08,
+    "drop_quiet": true,
+    "cut_breaths": true,
+    "silence_mode": "rms"
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "as_spoken",
+    "overrides": {
+      "21": "Mobbin",
+      "36": "inspicado",
+      "37": "dot com",
+      "42": "Mobbin",
+      "50": "ChatGPT",
+      "82": "Claude",
+      "120": "Mobbin"
+    },
+    "emphasis": [],
+    "hide": [
+      {
+        "start": 0,
+        "until_word": 28
+      }
+    ]
+  },
+  "caption_style": {
+    "font": "Geist Caption",
+    "size": 66,
+    "color": "#FFFFFF",
+    "box": "#000000",
+    "box_pad": 16,
+    "y": 1280
+  },
+  "texts": [
+    {
+      "text": "INSTEAD OF PAYING",
+      "at_word": 17,
+      "until_word": 28,
+      "x": 360,
+      "y": 420,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "FOR MOBBIN",
+      "at_word": 20,
+      "until_word": 28,
+      "x": 740,
+      "y": 540,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "EVERY SINGLE MONTH",
+      "at_word": 22,
+      "until_word": 28,
+      "x": 540,
+      "y": 1420,
+      "size": 62,
+      "font": "TikTok Sans Heavy",
+      "outline": 4
+    },
+    {
+      "text": "FREE",
+      "at_word": 27,
+      "until_word": 28,
+      "x": 540,
+      "y": 1180,
+      "size": 250,
+      "font": "Bricolage Condensed",
+      "color": "#FFFFFF"
+    }
+  ],
+  "overlays": [
+    {
+      "file": "media/mobbin_feature.mp4",
+      "at_word": 21,
+      "until_word": 26,
+      "w": 820,
+      "y": 860,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.0,
+      "media_start": 3.5
+    },
+    {
+      "file": "media/home.png",
+      "at_word": 36,
+      "until_word": 41,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.0
+    },
+    {
+      "file": "media/mobbin_feature.mp4",
+      "at_word": 42,
+      "until_word": 43,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_01",
+      "sfx_vol": 0.8,
+      "media_start": 3.5
+    },
+    {
+      "file": "media/apps.png",
+      "at_word": 44,
+      "until_word": 52,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_01",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/product.mp4",
+      "media_start": 6.0,
+      "at_word": 53,
+      "until_word": 55,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_03",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/product.mp4",
+      "media_start": 10.8,
+      "at_word": 66,
+      "until_word": 67,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_01",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/product.mp4",
+      "media_start": 4.0,
+      "at_word": 68,
+      "until_word": 69,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_03",
+      "sfx_vol": 0.8
+    },
+    {
+      "file": "media/mcp_crop.png",
+      "at_word": 75,
+      "until_word": 108,
+      "w": 900,
+      "y": 760,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.0
+    },
+    {
+      "file": "media/product.mp4",
+      "media_start": 13.9,
+      "at_word": 112,
+      "until_word": 114,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_05",
+      "sfx_vol": 1.0
+    },
+    {
+      "file": "media/mobbin_feature.mp4",
+      "media_start": 0.0,
+      "speed": 1.0,
+      "at_word": 120,
+      "until_word": 157,
+      "w": 980,
+      "y": 760,
+      "sfx": "gazi/gazi_06",
+      "sfx_vol": 1.0
+    }
+  ],
+  "sfx": [
+    {
+      "name": "gazi/gazi_01",
+      "at_word": 17,
+      "vol": 0.9
+    },
+    {
+      "name": "gazi/gazi_03",
+      "at_word": 20,
+      "vol": 0.9
+    },
+    {
+      "name": "gazi/gazi_04",
+      "at_word": 27,
+      "vol": 1.1
+    }
+  ],
+  "music": null
+}

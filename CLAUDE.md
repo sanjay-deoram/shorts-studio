@@ -74,13 +74,21 @@ or files the user provides in `projects/<name>/media/`.
 ### Dead air and mistakes
 - Pauses longer than `cuts.max_gap` (0.35 s) between words are removed automatically, keeping 0.08 s before and
   0.12 s after each word so it doesn't sound clipped.
-- **Zero dead air (user preference, from `projects/buffer`):** no audible pause anywhere. Use
-  `"silence_db": -30, "silence_min": 0.12, "pad_before": 0.04, "pad_after": 0.07, "overlap": 0.06, "drop_quiet": true,
-  "cut_breaths": true`
-  with `max_gap` left at 0.35. The audio silence detector does the tightening (Whisper word timings drift in fast
-  speech and clip words if `max_gap` is small). `overlap` crossfades each phrase into the tail of the last word
-  (video stays a hard cut). `drop_quiet` removes leftover room-tone blips. Verify with
-  `ffmpeg -i Final/<name>.mp4 -af silencedetect=n=-30dB:d=0.1 -f null -` (should print no silences).
+- **Zero dead air, gazi (Gazi Jarin) pacing (user preference, 2026-12-16, from `projects/design-library`):** words
+  come one right after the next, slightly overlapping, with no pause or room noise between them, except a deliberate
+  beat to show something (`keep_times`). Use
+  `"silence_mode": "rms", "silence_db": -36, "silence_min": 0.08, "max_gap": 2.0, "pad_before": 0.03, "pad_after": 0.05,
+  "overlap": 0.08, "drop_quiet": true, "cut_breaths": true`.
+  Why: ffmpeg's `silencedetect` is peak-based, so room-noise spikes split real pauses into pieces too short to cut
+  (the old `-30` setting left 0.1-0.2 s of room tone at most cuts). `"rms"` finds pauses on 20 ms RMS loudness. Set
+  `silence_db` ~5 dB above the room's noise floor (check the 50th percentile of the RMS levels). `max_gap` 2.0 lets the
+  audio decide where to cut instead of Whisper's word ends, and in rms mode each piece runs on until the audio really
+  drops below `silence_db` (max 0.25 s), so word tails ("screens", "instead") aren't clipped. `overlap` crossfades
+  each phrase into the tail of the last word (video stays a hard cut).
+  Verify: transcribe the final and check that every word is there, and look for quiet runs over 0.1 s inside the kept
+  pieces (anything 0.1 s or under is just the space inside words).
+  Older projects (`projects/buffer`) used peak mode: `"silence_db": -30, "silence_min": 0.12, "pad_before": 0.04,
+  "pad_after": 0.07, "overlap": 0.06`, `max_gap` 0.35.
 - Whisper can merge a re-said hook into one stretched word (e.g. `your` lasting 2 s). If a word runs long, check the
   audio levels there and re-transcribe that stretch alone.
 - Flubs, retakes and filler words: the user will tell you (timestamp or words). Cut them with `cuts.remove_words`
@@ -162,6 +170,7 @@ Always run the tools with `.venv/bin/python` from the repo root.
             "remove_times": [[30.2, 31.0]],    // source seconds to delete
             "cut_silences": true, "silence_db": -35,  // also cut real audio silences > max_gap (Whisper hides pauses inside stretched words)
             "silence_min": 0.12,               // min silence length to cut (default max_gap)
+            "silence_mode": "rms",             // detect pauses on RMS loudness (default: ffmpeg peak silencedetect)
             "overlap": 0.06,                   // audio crossfade at each cut (J-cut), video stays hard
             "drop_quiet": true, "drop_quiet_db": -25,  // drop kept pieces with no speech (room-tone blips)
             "cut_breaths": true,               // cut in-breaths: unvoiced, -42..-24 dB (breath_db), 1.2-3.8 kHz hiss, >= 0.15 s (breath_min)

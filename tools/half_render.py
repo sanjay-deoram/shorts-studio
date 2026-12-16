@@ -117,7 +117,7 @@ def render(name, preview=False):
     src, scr = absp(cfg["source"]), absp(cfg["screen"])
     (cw, ch), src_dur, _ = R.probe(src)
     c = cfg["cuts"]
-    sil = R.detect_silences(src, c.get("silence_db", -35), c.get("silence_min", c["max_gap"])) if c.get("cut_silences", True) else []
+    sil = R.find_silences(src, c)
     if c.get("cut_breaths"):
         sil += [[a - c["pad_after"], b + c["pad_before"]] for a, b in R.detect_breaths(src, c)]
     # caption chunks break before each screen change and after any word in captions.breaks
@@ -133,7 +133,7 @@ def render(name, preview=False):
     for i in brk:
         if 0 <= i < len(words) and not words[i]["w"].endswith((".", "?", "!", ",")):
             words[i] = dict(words[i], w=words[i]["w"] + ".")
-    tl = R.Timeline(cfg, words, src_dur, sil, R.loudness_env(src) if c.get("drop_quiet") else None)
+    tl = R.Timeline(cfg, words, src_dur, sil, R.loudness_env(src) if (c.get("drop_quiet") or c.get("silence_mode") == "rms") else None)
 
     build = pdir / "build"
     build.mkdir(exist_ok=True)
