@@ -1,5 +1,5 @@
 """Thumbnail for design-library (standard format, see CLAUDE.md "Thumbnail / cover"): the video's first frame
-(source 21.05 s) pushed down so the head sits just under the screenshot, the gap filled with the wall's color,
+(source 24.04 s = the final's 0:03) pushed down so the head sits just under the screenshot, the gap filled with the wall's color,
 one white box with the title, and the inspicado homepage screenshot (730 px, square corners, no shadow)."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
