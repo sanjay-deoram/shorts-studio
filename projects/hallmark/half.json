@@ -126,47 +126,45 @@
   "texts": [],
   "sfx": [
     {
-      "note": "screen -> localhost:3002",
-      "name": "cigg/Whooshes/Whoosh - Swipe Screen - Fast",
+      "note": "-> 3002",
+      "name": "cigg/Clicks/Click - Pen 01",
       "at_word": 11,
-      "offset": -0.18,
-      "vol": 0.9
+      "vol": 1.4,
+      "offset": -0.04
     },
     {
-      "note": "screen -> usehallmark.com",
-      "name": "cigg/Whooshes/Whoosh - Smooth - Fast",
+      "note": "-> site",
+      "name": "cigg/Extras/Fingers - Snap 01",
       "at_word": 24,
-      "offset": -0.33,
-      "vol": 0.7
+      "vol": 1.3
     },
     {
-      "note": "logo zoom on 'Hallmark'",
+      "note": "logo zoom",
       "name": "cigg/Clicks/Click - Mouse",
       "at_word": 26,
       "vol": 1.8
     },
     {
-      "note": "zoom on 'AI slop'",
-      "name": "cigg/Extras/Pop 01",
+      "note": "AI slop zoom",
+      "name": "cigg/Clicks/Click - Keyboard 01",
       "at_word": 33,
-      "vol": 1.1
+      "vol": 2.0
     },
     {
-      "note": "screen -> Vantage",
-      "name": "cigg/Whooshes/Whoosh - Whip",
+      "note": "-> vantage",
+      "name": "cigg/Clicks/Click - Pen 01",
       "at_word": 60,
-      "offset": -0.5,
-      "vol": 1.0
+      "vol": 1.4,
+      "offset": -0.04
     },
     {
-      "note": "screen -> Cobalt",
-      "name": "cigg/Whooshes/Whoosh - Swipe Screen - Fast",
+      "note": "-> cobalt",
+      "name": "cigg/Extras/Fingers - Snap 01",
       "at_word": 67,
-      "offset": -0.18,
-      "vol": 0.9
+      "vol": 1.3
     },
     {
-      "note": "'comment link'",
+      "note": "comment link (snap from version A)",
       "name": "cigg/Clicks/Click - Snap 01",
       "at_word": 168,
       "vol": 1.6

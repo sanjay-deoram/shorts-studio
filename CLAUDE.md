@@ -53,7 +53,7 @@ When the user says to show a website, record a real browser loading it and scrol
 - Desktop layout by default (1280x800 at 2x), shown ~980 px wide, centered around y=760 so captions stay visible.
   Use `--mobile` for sites that look better on a phone layout (then show ~620 px wide).
 - It shows from the word where they name the site until the sentence ends (`at_word` / `until_word`).
-- SFX: `cigg/Whooshes/Whoosh - Swipe Screen - Fast` (offset -0.18) on entry. No exit sound unless asked.
+- SFX: `cigg/Clicks/Click - Pen 01` (offset -0.04, vol 1.4) on entry. No exit sound unless asked.
 - Hard cut in and out. No slide, zoom or spin in.
 - Cookie banners are declined automatically in a warm-up pass so they never show up in the take. Promo popups
   ("Not now", "No thanks", "Close") get closed too.
@@ -67,7 +67,7 @@ When the user says to show a website, record a real browser loading it and scrol
 
 ### Before / after
 When the user says "before and after": show the **before** (screenshot or recording) as a popup with a `before` label,
-then the **after** with an `after` label. Each gets a sound: `cigg/Extras/Pop 01` for before, `cigg/Clicks/Click - Snap 01` for after.
+then the **after** with an `after` label. Each gets a sound: `cigg/Clicks/Click - Pen 01` (1.4) for before, `cigg/Clicks/Click - Snap 01` (1.6) for after.
 Same size and position for both so it reads as a comparison. Screenshots: `record_site.py <url> out.png --still`,
 or files the user provides in `projects/<name>/media/`.
 
@@ -117,19 +117,25 @@ Reference: https://www.youtube.com/shorts/J0D2HsWEk8Q ("a note on big tech", @ga
   "subscribe" animations or whoosh-on-every-cut. Only add those when the user asks.
 - Default transition is a **hard cut**. The only allowed micro-motion is `"anim": "pop"` on a text item (80 ms)
   and only when asked.
-- SFX: at most one per visual event (popup, before/after, intro hit, screen switch, zoom). Volume 0.8–1.1 (user
-  wants SFX clearly audible over the voice).
+- SFX: at most one per visual event (popup, before/after, intro hit, screen switch, zoom). Clearly audible over the voice
+  (user); volumes per sound below.
 - **SFX kit = the Cigg Free SFX Pack, for every format (user, 2026-12-19).** Use only these sounds from now on, in
   the standard edit, `/half-split` and `/split-screen`. Copied into `assets/sfx/cigg/<Category>/` with the original
   file names (source: `/Volumes/Samsung SSD/Code/VideoEdittingPlayground/Cigg Free SFX Pack/`). Reference them
   by path without `.wav`: `"name": "cigg/Whooshes/Whoosh - Swipe Screen - Fast"`. Categories: Clicks (Mouse, Pen,
   Snap, Keyboard, Lighter Flick), Extras (Pop 01, Fingers Snap, Page Flip, Ping, Bells), Whooshes, Transitions,
   Impacts, Risers, Mechanical Elements.
-  - Mapping (first used on `projects/hallmark`): screen/segment switch or popup entry → `Whooshes/Whoosh - Swipe
-    Screen - Fast` (offset -0.18, vol 0.9), alternate with `Whoosh - Whip` (offset -0.5, vol 1.0) or `Whoosh -
-    Smooth - Fast` (offset -0.33, vol 0.7); zoom-in / logo / naming the product → `Clicks/Click - Mouse` (1.0);
-    a second accent / before → `Extras/Pop 01` (0.8); after / CTA ("comment link") → `Clicks/Click - Snap 01` (0.9).
-    Quick list stills alternate `Click - Mouse` and `Pop 01`.
+  - **Mapping = the "clicks" set (user's pick on `projects/hallmark`, 2026-12-19, out of 4 versions: whooshes,
+    clicks, cinematic, paper/mechanical). No whooshes by default.** Screen/segment switch or popup entry → alternate
+    `Clicks/Click - Pen 01` (offset -0.04, vol 1.4) and `Extras/Fingers - Snap 01` (vol 1.3); zoom-in / logo /
+    naming the product → `Clicks/Click - Mouse` (1.8); a second zoom or accent → `Clicks/Click - Keyboard 01`
+    (2.0); CTA ("comment link") → `Clicks/Click - Snap 01` (1.6; the user preferred it over `Extras/Ping Middle`).
+    Before → `Click - Pen 01`, after → `Click - Snap 01`. Quick list stills alternate `Click - Pen 01` and
+    `Fingers - Snap 01`. Template: `projects/hallmark/half.json` (`sfx`); the other three sets are in
+    `projects/hallmark/sfx_variants.py` if the user asks for something bigger.
+  - These clicks are short (0.1–0.3 s) and get buried under the voice at 0.8–1.1, hence the higher volumes.
+    Check each hit: render once with `"sfx": []` and compare the two mixes at every SFX time (the difference
+    should be within ~5 dB of the voice level, about -15 to -20 dB on a -14 LUFS final).
   - Whooshes peak late: set `offset` to minus the peak time so the peak lands on the cut (Swipe 0.18 s, Smooth
     0.33 s, Whip 0.50 s). Clicks and pops peak at ~0.01 s, no offset.
   - Impacts, Risers, Transitions and Mechanical Elements are loud and long (2–12 s, mean up to -12 dB): only for a
