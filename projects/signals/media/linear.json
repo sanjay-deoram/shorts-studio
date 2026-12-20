@@ -1,0 +1,62 @@
+{
+  "url": "https://linear.app/signals",
+  "viewport": [
+    1100,
+    940
+  ],
+  "duration": 4.0,
+  "boxes": {
+    "wave": "button[aria-label=\"Send another wave\"]"
+  },
+  "cursor": [
+    {
+      "t": 0,
+      "to": 0,
+      "at": [
+        880,
+        780
+      ]
+    },
+    {
+      "t": 0.1,
+      "to": 0.9,
+      "at": "wave",
+      "ax": 0.55,
+      "ay": 0.6
+    },
+    {
+      "t": 1.5,
+      "to": 2.4,
+      "at": [
+        900,
+        330
+      ]
+    }
+  ],
+  "clicks": [
+    1.0
+  ],
+  "real_clicks": true,
+  "camera": [
+    {
+      "t": 0,
+      "zoom": 1,
+      "at": [
+        550,
+        470
+      ]
+    }
+  ],
+  "follow_lag": 0.09,
+  "out_w": 1320,
+  "cursor_px": 29,
+  "cursor_style": "ink",
+  "cursor_effects": [
+    {
+      "type": "trail",
+      "t": 0.1,
+      "to": 0.92
+    }
+  ],
+  "headed": true
+}

@@ -1,0 +1,461 @@
+{
+ "source": "/Volumes/Samsung SSD/Code/shorts-studio/projects/signals/build/voice16k.wav",
+ "words": [
+  {
+   "i": 0,
+   "w": "Here's",
+   "start": 3.64,
+   "end": 4.28,
+   "p": 0.718
+  },
+  {
+   "i": 1,
+   "w": "a",
+   "start": 4.28,
+   "end": 4.38,
+   "p": 0.99
+  },
+  {
+   "i": 2,
+   "w": "really",
+   "start": 4.38,
+   "end": 4.54,
+   "p": 0.98
+  },
+  {
+   "i": 3,
+   "w": "cool",
+   "start": 4.54,
+   "end": 4.76,
+   "p": 0.998
+  },
+  {
+   "i": 4,
+   "w": "animation",
+   "start": 4.76,
+   "end": 5.08,
+   "p": 0.993
+  },
+  {
+   "i": 5,
+   "w": "skill",
+   "start": 5.08,
+   "end": 5.54,
+   "p": 0.539
+  },
+  {
+   "i": 6,
+   "w": "that",
+   "start": 5.54,
+   "end": 5.76,
+   "p": 0.977
+  },
+  {
+   "i": 7,
+   "w": "Linear",
+   "start": 5.76,
+   "end": 6.06,
+   "p": 0.817
+  },
+  {
+   "i": 8,
+   "w": "actually",
+   "start": 6.06,
+   "end": 6.3,
+   "p": 0.973
+  },
+  {
+   "i": 9,
+   "w": "used.",
+   "start": 6.3,
+   "end": 6.7,
+   "p": 0.994
+  },
+  {
+   "i": 10,
+   "w": "No.",
+   "start": 6.92,
+   "end": 7.52,
+   "p": 0.691
+  },
+  {
+   "i": 11,
+   "w": "Restart.",
+   "start": 8.96,
+   "end": 9.6,
+   "p": 0.632
+  },
+  {
+   "i": 12,
+   "w": "Here's",
+   "start": 9.9,
+   "end": 10.4,
+   "p": 0.986
+  },
+  {
+   "i": 13,
+   "w": "a",
+   "start": 10.4,
+   "end": 10.48,
+   "p": 0.999
+  },
+  {
+   "i": 14,
+   "w": "really",
+   "start": 10.48,
+   "end": 10.66,
+   "p": 0.999
+  },
+  {
+   "i": 15,
+   "w": "cool",
+   "start": 10.66,
+   "end": 10.84,
+   "p": 0.999
+  },
+  {
+   "i": 16,
+   "w": "animation",
+   "start": 10.84,
+   "end": 11.2,
+   "p": 0.994
+  },
+  {
+   "i": 17,
+   "w": "that",
+   "start": 11.2,
+   "end": 11.64,
+   "p": 0.996
+  },
+  {
+   "i": 18,
+   "w": "Linear",
+   "start": 11.64,
+   "end": 11.94,
+   "p": 0.999
+  },
+  {
+   "i": 19,
+   "w": "actually",
+   "start": 11.94,
+   "end": 12.24,
+   "p": 0.982
+  },
+  {
+   "i": 20,
+   "w": "used.",
+   "start": 12.24,
+   "end": 12.62,
+   "p": 0.999
+  },
+  {
+   "i": 21,
+   "w": "Restart.",
+   "start": 18.14,
+   "end": 18.78,
+   "p": 0.994
+  },
+  {
+   "i": 22,
+   "w": "Here's",
+   "start": 19.58,
+   "end": 20.22,
+   "p": 0.997
+  },
+  {
+   "i": 23,
+   "w": "a",
+   "start": 20.22,
+   "end": 20.3,
+   "p": 1.0
+  },
+  {
+   "i": 24,
+   "w": "really",
+   "start": 20.3,
+   "end": 20.48,
+   "p": 1.0
+  },
+  {
+   "i": 25,
+   "w": "cool",
+   "start": 20.48,
+   "end": 20.68,
+   "p": 0.998
+  },
+  {
+   "i": 26,
+   "w": "unique",
+   "start": 20.68,
+   "end": 20.96,
+   "p": 0.722
+  },
+  {
+   "i": 27,
+   "w": "animation",
+   "start": 20.96,
+   "end": 21.4,
+   "p": 1.0
+  },
+  {
+   "i": 28,
+   "w": "that",
+   "start": 21.4,
+   "end": 21.72,
+   "p": 0.999
+  },
+  {
+   "i": 29,
+   "w": "Linear",
+   "start": 21.72,
+   "end": 22.06,
+   "p": 1.0
+  },
+  {
+   "i": 30,
+   "w": "used.",
+   "start": 22.06,
+   "end": 22.42,
+   "p": 0.997
+  },
+  {
+   "i": 31,
+   "w": "I",
+   "start": 24.64,
+   "end": 25.04,
+   "p": 0.754
+  },
+  {
+   "i": 32,
+   "w": "actually",
+   "start": 25.04,
+   "end": 25.24,
+   "p": 0.993
+  },
+  {
+   "i": 33,
+   "w": "recreated",
+   "start": 25.24,
+   "end": 25.68,
+   "p": 0.996
+  },
+  {
+   "i": 34,
+   "w": "this",
+   "start": 25.68,
+   "end": 25.96,
+   "p": 0.997
+  },
+  {
+   "i": 35,
+   "w": "with",
+   "start": 25.96,
+   "end": 26.2,
+   "p": 0.994
+  },
+  {
+   "i": 36,
+   "w": "I",
+   "start": 26.2,
+   "end": 26.4,
+   "p": 0.089
+  },
+  {
+   "i": 37,
+   "w": "actually",
+   "start": 26.4,
+   "end": 27.38,
+   "p": 0.997
+  },
+  {
+   "i": 38,
+   "w": "recreated",
+   "start": 27.38,
+   "end": 27.86,
+   "p": 1.0
+  },
+  {
+   "i": 39,
+   "w": "this",
+   "start": 27.86,
+   "end": 28.08,
+   "p": 0.997
+  },
+  {
+   "i": 40,
+   "w": "with",
+   "start": 28.08,
+   "end": 28.26,
+   "p": 0.991
+  },
+  {
+   "i": 41,
+   "w": "Claude",
+   "start": 28.26,
+   "end": 28.7,
+   "p": 0.972
+  },
+  {
+   "i": 42,
+   "w": "If",
+   "start": 28.7,
+   "end": 29.18,
+   "p": 0.064
+  },
+  {
+   "i": 43,
+   "w": "you",
+   "start": 29.18,
+   "end": 29.28,
+   "p": 1.0
+  },
+  {
+   "i": 44,
+   "w": "guys",
+   "start": 29.28,
+   "end": 29.48,
+   "p": 0.999
+  },
+  {
+   "i": 45,
+   "w": "want",
+   "start": 29.48,
+   "end": 29.68,
+   "p": 0.974
+  },
+  {
+   "i": 46,
+   "w": "the",
+   "start": 29.68,
+   "end": 29.82,
+   "p": 0.999
+  },
+  {
+   "i": 47,
+   "w": "same",
+   "start": 29.82,
+   "end": 30.02,
+   "p": 1.0
+  },
+  {
+   "i": 48,
+   "w": "animation",
+   "start": 30.02,
+   "end": 30.54,
+   "p": 0.998
+  },
+  {
+   "i": 49,
+   "w": "Go",
+   "start": 30.54,
+   "end": 30.88,
+   "p": 0.517
+  },
+  {
+   "i": 50,
+   "w": "ahead",
+   "start": 30.88,
+   "end": 31.08,
+   "p": 1.0
+  },
+  {
+   "i": 51,
+   "w": "and",
+   "start": 31.08,
+   "end": 31.24,
+   "p": 1.0
+  },
+  {
+   "i": 52,
+   "w": "comment",
+   "start": 31.58,
+   "end": 31.96,
+   "p": 0.998
+  },
+  {
+   "i": 53,
+   "w": "animation",
+   "start": 31.98,
+   "end": 32.32,
+   "p": 0.64
+  },
+  {
+   "i": 54,
+   "w": "And",
+   "start": 32.36,
+   "end": 33.16,
+   "p": 0.974
+  },
+  {
+   "i": 55,
+   "w": "I'll",
+   "start": 33.16,
+   "end": 33.3,
+   "p": 0.947
+  },
+  {
+   "i": 56,
+   "w": "have",
+   "start": 33.3,
+   "end": 33.36,
+   "p": 1.0
+  },
+  {
+   "i": 57,
+   "w": "my",
+   "start": 33.36,
+   "end": 33.46,
+   "p": 1.0
+  },
+  {
+   "i": 58,
+   "w": "agent",
+   "start": 33.46,
+   "end": 33.68,
+   "p": 1.0
+  },
+  {
+   "i": 59,
+   "w": "send",
+   "start": 33.68,
+   "end": 33.88,
+   "p": 0.987
+  },
+  {
+   "i": 60,
+   "w": "it",
+   "start": 33.88,
+   "end": 33.94,
+   "p": 1.0
+  },
+  {
+   "i": 61,
+   "w": "right",
+   "start": 33.94,
+   "end": 34.06,
+   "p": 0.994
+  },
+  {
+   "i": 62,
+   "w": "over",
+   "start": 34.06,
+   "end": 34.2,
+   "p": 1.0
+  },
+  {
+   "i": 63,
+   "w": "to",
+   "start": 34.2,
+   "end": 34.34,
+   "p": 1.0
+  },
+  {
+   "i": 64,
+   "w": "you",
+   "start": 34.34,
+   "end": 34.52,
+   "p": 1.0
+  }
+ ],
+ "text": "Here's a really cool animation skill that Linear actually used. No. Restart. Here's a really cool animation that Linear actually used. Restart. Here's a really cool unique animation that Linear used. I actually recreated this with I actually recreated this with Claude If you guys want the same animation Go ahead and comment animation And I'll have my agent send it right over to you"
+}

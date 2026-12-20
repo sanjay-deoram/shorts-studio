@@ -1,0 +1,143 @@
+{
+  "style": "half",
+  "source": "raw/signals_cam.mp4",
+  "screen": "projects/signals/media/linear.mp4",
+  "words": "words.json",
+  "output": "Final/signals.mp4",
+  "layout": {
+    "split": 960,
+    "face_crop": [
+      0,
+      1250,
+      2160,
+      1920
+    ],
+    "screen_style": "card",
+    "bg": "recordly:tahoe-light",
+    "bg_blur": 10
+  },
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        0,
+        21
+      ],
+      [
+        31,
+        35
+      ]
+    ],
+    "remove_times": [
+      [
+        31.2,
+        31.55
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true,
+    "tight_edges": {
+      "db": -30,
+      "lead": 0.03,
+      "tail": 0.05
+    }
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "lower",
+    "overrides": {
+      "36": "i",
+      "55": "i'll",
+      "41": "Claude"
+    },
+    "emphasis": [],
+    "hide": [],
+    "breaks": [
+      30,
+      41,
+      48,
+      53,
+      58
+    ]
+  },
+  "caption_style": {
+    "y": 960,
+    "font": "Geist Caption",
+    "size": 66,
+    "color": "#FFFFFF",
+    "box": "#000000",
+    "box_pad": 16
+  },
+  "screen_segments": [
+    {
+      "note": "linear signals",
+      "file": "media/linear.mp4",
+      "speed": 1,
+      "at_word": 0,
+      "card_punch": {
+        "t": 1.3,
+        "to": 2.45,
+        "at": [
+          0.5,
+          0.3
+        ],
+        "zoom": 1.25,
+        "fade": 0.4
+      }
+    },
+    {
+      "note": "recreation",
+      "file": "media/ripple.mp4",
+      "speed": 1,
+      "at_word": 36
+    }
+  ],
+  "texts": [],
+  "music": null,
+  "sfx": [
+    {
+      "name": "u_1pruylktlg-riser-7-130957.mp3",
+      "start": 0,
+      "vol": 0.7
+    },
+    {
+      "name": "cigg/Clicks/Click - Mouse",
+      "start": 1.0,
+      "vol": 1.8
+    },
+    {
+      "name": "cigg/Clicks/Click - Keyboard 01",
+      "start": 1.72,
+      "vol": 2.0
+    },
+    {
+      "name": "cigg/Clicks/Click - Pen 01",
+      "at_word": 36,
+      "offset": -0.04,
+      "vol": 1.4
+    },
+    {
+      "name": "cigg/Clicks/Click - Mouse",
+      "at_word": 36,
+      "offset": 0.86,
+      "vol": 1.8
+    },
+    {
+      "name": "cigg/Extras/Fingers - Snap 01",
+      "at_word": 41,
+      "vol": 1.3
+    },
+    {
+      "name": "cigg/Clicks/Click - Snap 01",
+      "at_word": 52,
+      "vol": 1.6
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "url": "file:///Volumes/Samsung%20SSD/Code/playground-code/SignalRipple/index.html",
+  "viewport": [
+    1100,
+    940
+  ],
+  "duration": 7.75,
+  "boxes": {
+    "wave": "button"
+  },
+  "cursor": [
+    {
+      "t": 0,
+      "to": 0,
+      "at": [
+        880,
+        780
+      ]
+    },
+    {
+      "t": 0.1,
+      "to": 0.8,
+      "at": "wave",
+      "ax": 0.55,
+      "ay": 0.6
+    },
+    {
+      "t": 1.25,
+      "to": 2.0,
+      "at": [
+        830,
+        700
+      ]
+    },
+    {
+      "t": 3.9,
+      "to": 4.5,
+      "at": "wave",
+      "ax": 0.55,
+      "ay": 0.6
+    },
+    {
+      "t": 5.0,
+      "to": 5.8,
+      "at": [
+        850,
+        720
+      ]
+    }
+  ],
+  "clicks": [
+    0.9,
+    4.6
+  ],
+  "real_clicks": true,
+  "camera": [
+    {
+      "t": 0,
+      "zoom": 1,
+      "at": [
+        550,
+        470
+      ]
+    }
+  ],
+  "follow_lag": 0.09,
+  "out_w": 1320,
+  "cursor_px": 29,
+  "cursor_style": "ink",
+  "cursor_effects": [
+    {
+      "type": "trail",
+      "t": 0.1,
+      "to": 0.82
+    },
+    {
+      "type": "punch",
+      "t": 1.5,
+      "to": 3.7,
+      "zoom": 1.35,
+      "at": [
+        550,
+        470
+      ],
+      "fade": 0.6
+    },
+    {
+      "type": "trail",
+      "t": 3.9,
+      "to": 4.52
+    }
+  ],
+  "css": "main{height:100vh !important}"
+}

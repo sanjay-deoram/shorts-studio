@@ -102,7 +102,8 @@ def record(spec_path):
         f.unlink()
     frames = []
     with sync_playwright() as p:
-        b = p.chromium.launch(args=["--force-device-scale-factor=2"])
+        # "headed": headless Chromium throttles some WebGL canvases (linear.app/signals) to a few frames a second
+        b = p.chromium.launch(args=["--force-device-scale-factor=2"], headless=not sp.get("headed"))
         ctx = b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=2)
         page = ctx.new_page()
         page.goto(sp["url"], wait_until="load", timeout=45000)
@@ -157,7 +158,10 @@ def record(spec_path):
             page.mouse.move(x, y)
             if clicks and t >= clicks[0]:
                 clicks.pop(0)
-                page.mouse.click(x, y)
+                if sp.get("click_selector"):   # some pages (linear.app/signals) ignore raw mouse clicks
+                    page.eval_on_selector(sp["click_selector"], "e => e.click()")
+                else:
+                    page.mouse.click(x, y)
             page.wait_for_timeout(8)
         cdp.send("Page.stopScreencast")
         b.close()
