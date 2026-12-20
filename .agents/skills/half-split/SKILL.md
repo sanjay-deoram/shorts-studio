@@ -6,16 +6,16 @@ description: Make a half/half short for phones — the screen recording fills th
 # Half/half short (screen top, face bottom, captions on the seam)
 
 **Keep this isolated.** Own tool (`tools/half_render.py`), own config (`projects/<name>/half.json`). Don't touch
-`tools/render.py`, `edit.json` or the standard CLAUDE.md rules for it. First made on `projects/taste-skill`
+`tools/render.py`, `edit.json` or the standard .agents/standard-edit.md rules for it. First made on `projects/taste-skill`
 (2026-12-04).
 
 What carries over from the standard edit (same code; half_render imports `Timeline` and `build_ass` from render.py):
 - **Zero dead air** cut settings (silence -30 dB, 0.12 s min, pads 0.04/0.07, overlap 0.06, drop_quiet,
   cut_breaths). Verify with `ffmpeg -i Final/<name>.mp4 -af silencedetect=n=-30dB:d=0.1 -f null -`
   (one ~0.10 s blip between words is fine).
-- **Captions (2026-12-14): ink blocks**, white Geist on a solid black block, same as CLAUDE.md:
+- **Captions (2026-12-14): ink blocks**, white Geist on a solid black block, same as .agents/standard-edit.md:
   `"caption_style": {"y": 960, "font": "Geist Caption", "size": 66, "color": "#FFFFFF", "box": "#000000", "box_pad": 16}`.
-  **Numbered tips** ("number one / two / three") get the command chip from CLAUDE.md (`tools/tip_chip.py`,
+  **Numbered tips** ("number one / two / three") get the command chip from .agents/standard-edit.md (`tools/tip_chip.py`,
   `clips` entry at `"y": 1040`, centered under the seam captions). Template: `projects/emil-skill/half.json`.
   Extra images that "pop onto the screen" over the top card go in `clips` too (3-frame scale-in .mov held with
   `until_word`; see `projects/emil-skill/make_refpops.py`).

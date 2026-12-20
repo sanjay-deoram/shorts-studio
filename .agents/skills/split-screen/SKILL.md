@@ -6,7 +6,7 @@ description: Make a screen-recording short for phones from Recordly / screen rec
 # Screen-recording short (screen card + face)
 
 **Keep this isolated from the standard pipeline.** It has its own tool (`tools/split_render.py`) and its own
-config file (`projects/<name>/split.json`). Do not touch `tools/render.py`, `edit.json` or the CLAUDE.md
+config file (`projects/<name>/split.json`). Do not touch `tools/render.py`, `edit.json` or the .agents/standard-edit.md
 style rules for this. The standard rules (3-word TikTok Sans captions at y=1280, gazi intro, popups) do NOT apply.
 What does carry over: cutting dead air, the "last take is the keeper" rule for retakes, fixing Whisper
 mishearings with `captions.overrides`, no punctuation in captions.
