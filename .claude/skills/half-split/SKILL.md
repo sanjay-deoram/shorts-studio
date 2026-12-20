@@ -29,7 +29,43 @@ What carries over from the standard edit (same code; half_render imports `Timeli
   can still go missing. Fix those with `overrides` (and `breaks`), or correct the word's times in `words.json`.
 - Retakes: keep the last complete take. Flubs and "no, let me redo that" cues get cut.
 
-Not used here (unless asked): gazi intro words, popups, SFX, music.
+Keep music, gazi intro words and popups off unless requested.
+
+## Default look for new half-split edits — Bklit Ink
+
+Use the approved Bklit Ink cut as the starting point unless the user asks for a different style.
+See `projects/bklit-ink/half.json` and the four cursor specs in `projects/bklit-ink/media/`.
+These are timing references. Record the new site and fit the effects to the new narration.
+Leave existing edits and the other video formats unchanged.
+
+- Keep the top screen in a frosted card over blurred Tahoe Light. Keep the lower camera steady,
+  with two or three lowercase words in white Geist on a black block at the seam.
+- Use 02 Ink throughout, around 27 CSS px on tight views and 31 on wider ones.
+- By default, use E Trail on deliberate glides, D Spotlight on a small hover target or number,
+  and F Punch In for a detail during a scroll. Use a Recordly whole-window punch for the
+  site name or main reveal. Skip a treatment when its matching moment is absent.
+- Give each move room to settle. Avoid stacking zooms. Check phone-size frames at each landing
+  for clipped text, obscured tooltips and cursor alignment. Sync the Hallmark CIGG cues below.
+
+## Default sound effects for every half-split edit
+
+Use the original Hallmark CIGG sounds approved on Bklit. Reference mix: `projects/bklit-ink/half.json`.
+Add the relevant cues to each new project's `sfx` array. Names below are relative to `assets/sfx/`.
+Volumes are linear gains for half_render, before final loudness normalization.
+
+| Moment | name | vol | Timing |
+| --- | --- | ---: | --- |
+| Screen or demo change | `cigg/Clicks/Click - Pen 01` | 1.4 | 0.04 s before cut |
+| Major reveal or alternate cut | `cigg/Extras/Fingers - Snap 01` | 1.3 | On reveal |
+| Cursor press or logo zoom | `cigg/Clicks/Click - Mouse` | 1.8 | On press or zoom landing |
+| Detail zoom or number emphasis | `cigg/Clicks/Click - Keyboard 01` | 2.0 | On emphasis |
+| Comment keyword or closing CTA | `cigg/Clicks/Click - Snap 01` | 1.6 | On keyword |
+
+Choose distinct moments, about seven cues for a 16–22 s demo. Skip absent events and avoid stacking
+sounds on a single cut. Prefer `{"name":"cigg/Clicks/Click - Pen 01","at_word":11,"offset":-0.04,"vol":1.4}`
+with the actual word index, or use `start` in edited seconds for a precise cursor press. Recheck sync after cuts.
+Keep speech clear and check the finished mix near -14 LUFS without clipping. Don't substitute the generic
+pop, tick, bubble, ding or whoosh set by default. Honor requests for silent edits or a different palette.
 
 ## Standing defaults: always do these without being asked (user, 2026-12-09)
 "You know the drill" means all of this. The user should never have to repeat it:
@@ -51,10 +87,52 @@ Not used here (unless asked): gazi intro words, popups, SFX, music.
 - **When the user names the skill, show the skill's own website** (e.g. https://impeccable.style/) live: zoom on its
   logo/name, scroll, and later click its install/CTA button when they say "apply the skill", and its GitHub stars
   when they say "link in the comments".
-- **Subtle Cap/Recordly cursor animations on every screen segment** (below): a macOS cursor that glides, eased
+- **Subtle Cap/Recordly cursor animations on every screen segment** (below): the 02 Ink cursor that glides, eased
   zoom-ins (1.3-2.0x) on what is being talked about, follow-the-cursor camera, click press + ripple. Subtle: one
   zoom per sentence at most, zoomed out again while scrolling.
 - Before the final: re-transcribe the preview and read it, list the captions, check frames at every segment start.
+
+## Saved cursor and motion library
+
+For new half-split recordings and stills, set `"cursor_style": "ink"` in every cursor spec.
+02 Ink is the dark arrow with a white edge. Start at 27–31 CSS px and check it at phone size.
+Older specs without a style keep Classic. Preview the choices in `projects/cursor-preview/index.html`.
+Use the following effects in `tools/cursor_zoom.py` or `tools/zoom_still.py`. Pick the effect that
+clarifies the action. Times are seconds from the start of the screen clip. Each effect fades in and out
+inside its interval. Example fields for a clip with an existing cursor path and camera:
+
+```json
+{
+  "cursor_style": "ink",
+  "cursor_px": 28,
+  "cursor_effects": [
+    {"type": "trail", "t": 0.1, "to": 0.95},
+    {"type": "spotlight", "t": 1.6, "to": 2.6, "radius": 185, "fade": 0.2},
+    {"type": "punch", "t": 3.1, "to": 5.4, "zoom": 1.56, "fade": 0.55}
+  ]
+}
+```
+
+- **D Spotlight** dims the area around the moving tip. Increase radius in CSS px for large targets.
+  Fade out before a tooltip opens so its text stays bright.
+- **E Trail** draws a short violet dotted tail on a glide. End before the press.
+- **F Punch In** eases to an absolute zoom, holds, then returns to the base camera.
+  It targets the pointer at the end of the entrance or an explicit `"at": [x, y]` in viewport CSS px.
+
+### Recordly top panel
+
+Reference: [Recordly hero](https://recordly.dev/assets/recordly-hero-updated-hud.mp4?v=source-redacted),
+especially 27.5–29 s. Establish the whole window, let the cursor lead, ease the window toward
+the control, hold through the action and ease back. Keep the lower camera and seam captions fixed.
+For a whole-window punch, add this field to a card-style `screen_segments` item in `half.json`:
+
+```json
+"card_punch": {"t": 0.25, "to": 3.5, "at": [0.72, 0.2], "zoom": 1.5, "fade": 0.65}
+```
+
+Times are local to the edited segment. The normalized anchor runs from [0,0] at the top left
+to [1,1] at the bottom right of the panel. The wallpaper and rounded window move together.
+Use this instead of a simultaneous F or camera zoom. Keep the frame still while instructions are being read.
 
 ## Cap/Recordly-style cursor zoom on LIVE pages: `tools/cursor_zoom.py` (2026-12-09)
 `zoom_still.py` works on a still; `cursor_zoom.py` does the same on a live take, so hover effects, scroll-triggered
@@ -108,7 +186,7 @@ Size `--scroll-time` to the segment's length (printed by the render) and use a ~
 the top half (the default 1280x800 makes a short, wide card).
 
 **When they name the skill, zoom into its GitHub repo like Recordly/Cap (user preference, 2026-12-08).** Show the
-repo page, glide a macOS cursor to the repo title and zoom in as the skill's name is spoken, then pan/zoom to the
+repo page, glide the Ink cursor to the repo title and zoom in as the skill's name is spoken, then pan/zoom to the
 **Star count** and click it. Built with `tools/zoom_still.py` from a 2x still (no live recording needed):
 `zoom_still.py capture <repo-url> media/repo.png --box 'title=strong[itemprop="name"] a'` (GitHub's Star button
 has no stable selector: read its box off the PNG and add `"star_btn": [x, y, w, h]` in CSS px to `repo.json`),
@@ -166,13 +244,13 @@ frame the user picks). Template: `projects/ui-ux-pro-max/build/thumb.py` (import
               "ring": 10, "ring_rgba": [255, 255, 255, 60] },
   "cuts": { ... same as edit.json, zero-dead-air settings ... },
   "captions": { "max_words": 3, "case": "lower", "overrides": {"8": "skills"}, "breaks": [103], "emphasis": [], "hide": [] },
-  "caption_style": { "y": 960 },
+  "caption_style": { "y": 960, "font": "Geist Caption", "size": 66, "color": "#FFFFFF", "box": "#000000", "box_pad": 16 },
   "screen_segments": [
     { "note": "hook", "pieces": [[0.5, 6]], "crop": [1016, 620, 1500, 1333] },
     { "note": "prompt", "at_word": 45, "pieces": [[49, 54]], "crop": [1016, 620, 1500, 1333] },
     { "note": "without", "at_word": 96, "pieces": [[62, 65], [86, 92]], "crop": [450, 80, 2100, 1867] },
     { "note": "with (slow re-recorded scroll)", "at_word": 137, "file": "media/tessmere_scroll.mp4", "speed": 1.0 }
   ],
-  "texts": [], "sfx": [], "music": null     // same schema as edit.json; default none
+  "texts": [], "sfx": [{"name":"cigg/Clicks/Click - Pen 01","at_word":45,"offset":-0.04,"vol":1.4}], "music": null
 }
 ```

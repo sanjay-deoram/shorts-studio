@@ -1,0 +1,169 @@
+{
+  "style": "half",
+  "source": "raw/C0586.MP4",
+  "screen": "projects/bklit-ink/media/globe.mp4",
+  "words": "words.json",
+  "output": "Final/bklit_ink.mp4",
+  "layout": {
+    "split": 960,
+    "face_crop": [
+      0,
+      1110,
+      2160,
+      1920
+    ],
+    "bg": "recordly:tahoe-light",
+    "bg_blur": 10
+  },
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        37,
+        67
+      ]
+    ],
+    "remove_times": [
+      [
+        29.86,
+        69.32
+      ],
+      [
+        71.95,
+        75.0
+      ],
+      [
+        77.4,
+        83.18
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true,
+    "tight_edges": {
+      "db": -30,
+      "lead": 0.03,
+      "tail": 0.05
+    }
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "lower",
+    "overrides": {
+      "10": "radial",
+      "14": "heatmap",
+      "29": "Bklit",
+      "32": "2.2k",
+      "33": "",
+      "36": "GitHub",
+      "73": "its",
+      "86": "i'll",
+      "15": "",
+      "69": "and it's"
+    },
+    "emphasis": [],
+    "hide": [],
+    "breaks": [
+      4,
+      8,
+      11,
+      16,
+      26,
+      29,
+      31,
+      36,
+      75,
+      79,
+      84,
+      6,
+      13,
+      73,
+      77
+    ]
+  },
+  "caption_style": {
+    "y": 960,
+    "font": "Geist Caption",
+    "size": 66,
+    "color": "#FFFFFF",
+    "box": "#000000",
+    "box_pad": 16
+  },
+  "screen_segments": [
+    {
+      "file": "media/globe.mp4",
+      "speed": 1,
+      "at_word": 0
+    },
+    {
+      "file": "media/radial.mp4",
+      "speed": 1,
+      "at_word": 9
+    },
+    {
+      "file": "media/heat.mp4",
+      "speed": 1,
+      "at_word": 12
+    },
+    {
+      "file": "media/home.mp4",
+      "speed": 1,
+      "at_word": 17,
+      "card_punch": {
+        "t": 1.35,
+        "to": 3.18,
+        "at": [
+          0.04,
+          0.03
+        ],
+        "fade": 0.64,
+        "zoom": 1.68
+      }
+    }
+  ],
+  "texts": [],
+  "sfx": [
+    {
+      "name": "cigg/Clicks/Click - Mouse",
+      "vol": 1.8,
+      "start": 1.15
+    },
+    {
+      "name": "cigg/Clicks/Click - Pen 01",
+      "vol": 1.4,
+      "start": 2.03
+    },
+    {
+      "name": "cigg/Extras/Fingers - Snap 01",
+      "vol": 1.3,
+      "start": 2.93
+    },
+    {
+      "name": "cigg/Clicks/Click - Pen 01",
+      "vol": 1.4,
+      "start": 3.89
+    },
+    {
+      "name": "cigg/Clicks/Click - Mouse",
+      "vol": 1.8,
+      "start": 6.21
+    },
+    {
+      "name": "cigg/Clicks/Click - Keyboard 01",
+      "vol": 2.0,
+      "start": 7.3
+    },
+    {
+      "name": "cigg/Clicks/Click - Snap 01",
+      "vol": 1.6,
+      "start": 13.84
+    }
+  ],
+  "music": null
+}

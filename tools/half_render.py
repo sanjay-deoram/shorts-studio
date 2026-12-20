@@ -25,12 +25,15 @@ RECORDLY_WALLPAPERS = "/Applications/Recordly.app/Contents/Resources/assets/wall
 SKELETON = {
     "style": "half",
     "source": "", "screen": "", "words": "words.json", "output": "",
-    "layout": {"split": 960, "face_crop": None},
+    "layout": {"split": 960, "face_crop": None, "screen_style": "card",
+               "bg": "recordly:tahoe-light", "bg_blur": 10},
     "cuts": {"max_gap": 0.35, "pad_before": 0.04, "pad_after": 0.07, "remove_words": [], "remove_times": [],
              "cut_silences": True, "silence_db": -30, "silence_min": 0.12, "overlap": 0.06,
-             "drop_quiet": True, "cut_breaths": True},
-    "captions": {"enabled": True, "max_words": 3, "case": "as_spoken", "overrides": {}, "emphasis": [], "hide": []},
-    "caption_style": {"y": 960},
+             "drop_quiet": True, "cut_breaths": True,
+             "tight_edges": {"db": -30, "lead": 0.03, "tail": 0.05}},
+    "captions": {"enabled": True, "max_words": 3, "case": "lower", "overrides": {}, "emphasis": [], "hide": []},
+    "caption_style": {"y": 960, "font": "Geist Caption", "size": 66, "color": "#FFFFFF",
+                      "box": "#000000", "box_pad": 16},
     "screen_segments": [],
     "texts": [], "sfx": [], "music": None,
 }
@@ -281,7 +284,9 @@ def render(name, preview=False):
             fc.append(f"[sb{n}]scale={cw_}:{ch_}:flags=lanczos,format=rgba[sc{n}]")
             fc.append(f"[{n_in}:v]format=gray[mk{n}]")
             fc.append(f"[sc{n}][mk{n}]alphamerge[cd{n}]")
-            fc.append(f"[bd{n}][cd{n}]overlay={cx_}:{cy_}:shortest=1,format=yuv420p,setsar=1[t{n}]")
+            from cursor_effects import card_camera
+            move = card_camera(sg.get("card_punch"), W, top_h, FPS)
+            fc.append(f"[bd{n}][cd{n}]overlay={cx_}:{cy_}:shortest=1{move},format=yuv420p,setsar=1[t{n}]")
             n_in += 1
         elif fit == "cover":
             fc.append(chain + f",scale={W}:{top_h}:force_original_aspect_ratio=increase:flags=lanczos,"

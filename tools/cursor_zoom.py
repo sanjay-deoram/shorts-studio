@@ -179,7 +179,9 @@ def render(spec_path, out):
     oh = int(round(ow * vh / vw / 2)) * 2
     first = Image.open(take / log["frames"][0][1])
     sc = first.width / vw
-    sprite, pad = cursor_sprite(int(sp.get("cursor_px", 24) * sc))
+    from cursor_effects import effects, ink
+    sprite_fn = {"classic": cursor_sprite, "ink": ink}[sp.get("cursor_style", "classic")]
+    sprite, pad = sprite_fn(int(sp.get("cursor_px", 24) * sc))
     clicks = sp.get("clicks", [])
     n = int(round(dur * fps))
 
@@ -211,6 +213,7 @@ def render(spec_path, out):
             cache = {name: Image.open(take / name).convert("RGBA")}
         frame = cache[name].copy()
         px, py = script.cursor(t)
+        z, ccx, ccy = effects(frame, sp, t, script.cursor, sc, cams[i])
         for c in clicks:
             u = (t - c) / 0.45
             if 0 <= u <= 1:
@@ -225,7 +228,6 @@ def render(spec_path, out):
         spr = sprite if f == 1 else sprite.resize((max(1, int(sprite.width * f)), max(1, int(sprite.height * f))),
                                                   Image.LANCZOS)
         frame.alpha_composite(spr, (int(px * sc - pad * f), int(py * sc - pad * f)))
-        z, ccx, ccy = cams[i]
         cw = vw / max(1.0, z)
         ch = cw * vh / vw
         ccx = min(max(ccx, cw / 2), vw - cw / 2)

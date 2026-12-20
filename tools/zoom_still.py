@@ -143,7 +143,9 @@ def render(spec_path, out):
             return [x + w * k.get("ax", 0.5), y + h * k.get("ay", 0.5)]
         return list(a)
 
-    sprite, pad = cursor_sprite(int(sp.get("cursor_px", 22) * sc))
+    from cursor_effects import effects, ink
+    sprite_fn = {"classic": cursor_sprite, "ink": ink}[sp.get("cursor_style", "classic")]
+    sprite, pad = sprite_fn(int(sp.get("cursor_px", 22) * sc))
     clicks = sp.get("clicks", [])
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ow}x{oh}",
                              "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "medium",
@@ -152,8 +154,16 @@ def render(spec_path, out):
     for i in range(n):
         t = i / fps
         frame = img.copy().convert("RGBA")
+        cx, cy, cw = keyed(sp["camera"], t, view)
         if sp.get("cursor"):
-            px, py = keyed(sp["cursor"], t, cur, f=ease)
+            def position(at):
+                return keyed(sp["cursor"], at, cur, f=ease)
+            px, py = position(t)
+            if sp.get("cursor_effects"):
+                z, cx, cy = effects(frame, sp, t, position, sc, (vw / cw, cx, cy))
+                cw = vw / max(1, z)
+                cx = min(max(cx, cw / 2), vw - cw / 2)
+                cy = min(max(cy, cw / aspect / 2), vh - cw / aspect / 2)
             press = max((1 - abs(t - c) / 0.12 for c in clicks if abs(t - c) < 0.12), default=0)
             # click ripple
             for c in clicks:
@@ -172,7 +182,6 @@ def render(spec_path, out):
             else:
                 p2 = pad
             frame.alpha_composite(spr, (int(px * sc - p2), int(py * sc - p2)))
-        cx, cy, cw = keyed(sp["camera"], t, view)
         ch = cw / aspect
         crop = frame.crop((int((cx - cw / 2) * sc), int((cy - ch / 2) * sc),
                            int((cx + cw / 2) * sc), int((cy + ch / 2) * sc)))
