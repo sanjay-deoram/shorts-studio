@@ -1,0 +1,205 @@
+{
+  "style": "half",
+  "source": "raw/beui_cam.mp4",
+  "screen": "projects/beui/media/home.mp4",
+  "words": "words.json",
+  "output": "Final/beui.mp4",
+  "layout": {
+    "split": 960,
+    "face_crop": [
+      0,
+      1150,
+      2160,
+      1920
+    ],
+    "screen_style": "card",
+    "bg": "recordly:tahoe-light",
+    "bg_blur": 10
+  },
+  "cuts": {
+    "max_gap": 0.35,
+    "pad_before": 0.04,
+    "pad_after": 0.07,
+    "remove_words": [
+      [
+        0,
+        4
+      ],
+      [
+        37,
+        37
+      ]
+    ],
+    "remove_times": [
+      [
+        0,
+        13.3
+      ],
+      [
+        27.4,
+        31.42
+      ],
+      [
+        33.8,
+        39.3
+      ],
+      [
+        43.6,
+        51.8
+      ]
+    ],
+    "cut_silences": true,
+    "silence_db": -30,
+    "silence_min": 0.12,
+    "overlap": 0.06,
+    "drop_quiet": true,
+    "cut_breaths": true,
+    "tight_edges": {
+      "db": -30,
+      "lead": 0.03,
+      "tail": 0.05
+    }
+  },
+  "captions": {
+    "enabled": true,
+    "max_words": 3,
+    "case": "lower",
+    "overrides": {
+      "26": "beui",
+      "30": "2.2k",
+      "31": "",
+      "34": "GitHub",
+      "52": "i'll",
+      "5": "if"
+    },
+    "emphasis": [],
+    "hide": [],
+    "breaks": [
+      11,
+      12,
+      15,
+      16,
+      19,
+      26,
+      34,
+      48
+    ]
+  },
+  "caption_style": {
+    "y": 960,
+    "font": "Geist Caption",
+    "size": 66,
+    "color": "#FFFFFF",
+    "box": "#000000",
+    "box_pad": 16
+  },
+  "screen_segments": [
+    {
+      "note": "timeline",
+      "file": "media/tl.mp4",
+      "speed": 1,
+      "at_word": 0
+    },
+    {
+      "note": "before/after",
+      "file": "media/ba.mp4",
+      "speed": 1,
+      "at_word": 12
+    },
+    {
+      "note": "loader",
+      "file": "media/loader.mp4",
+      "speed": 1,
+      "at_word": 17
+    },
+    {
+      "note": "beui home",
+      "file": "media/home.mp4",
+      "speed": 1,
+      "at_word": 20,
+      "card_punch": {
+        "t": 0.55,
+        "to": 1.75,
+        "at": [
+          0.08,
+          0.03
+        ],
+        "zoom": 1.45,
+        "fade": 0.45
+      }
+    }
+  ],
+  "texts": [],
+  "music": {
+    "file": "Hans Zimmer - Cornfield Chase.opus",
+    "start": 84,
+    "vol": 0.06,
+    "fade_in": 0.4,
+    "fade_out": 1.0
+  },
+  "sfx": [
+    {
+      "name": "u_1pruylktlg-riser-7-130957.mp3",
+      "start": 0,
+      "vol": 0.7
+    },
+    {
+      "name": "cigg/Clicks/Click - Pen 01",
+      "at_word": 12,
+      "offset": -0.04,
+      "vol": 1.4
+    },
+    {
+      "name": "cigg/Extras/Fingers - Snap 01",
+      "at_word": 17,
+      "vol": 1.3
+    },
+    {
+      "name": "cigg/Clicks/Click - Pen 01",
+      "at_word": 20,
+      "offset": -0.04,
+      "vol": 1.4
+    },
+    {
+      "name": "cigg/Clicks/Click - Mouse",
+      "start": 4.91,
+      "vol": 1.8
+    },
+    {
+      "name": "cigg/Clicks/Click - Keyboard 01",
+      "start": 6.28,
+      "vol": 2.0
+    },
+    {
+      "name": "cigg/Clicks/Click - Snap 01",
+      "at_word": 49,
+      "vol": 1.6
+    },
+    {
+      "name": "cigg/Extras/Pop 01",
+      "at_word": 44,
+      "vol": 1.3
+    },
+    {
+      "name": "cigg/Extras/Pop 01",
+      "at_word": 47,
+      "vol": 1.3
+    }
+  ],
+  "clips": [
+    {
+      "file": "media/logo_tailwind.mov",
+      "at_word": 44,
+      "until_word": 51,
+      "x": 40,
+      "y": 410
+    },
+    {
+      "file": "media/logo_motion.mov",
+      "at_word": 47,
+      "until_word": 51,
+      "x": 290,
+      "y": 570
+    }
+  ]
+}

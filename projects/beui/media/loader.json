@@ -1,0 +1,43 @@
+{
+ "viewport": [
+  1100,
+  940
+ ],
+ "fps": 30,
+ "out_w": 1320,
+ "cursor_px": 29,
+ "cursor_style": "ink",
+ "follow_lag": 0.09,
+ "css": "body > aside{display:none!important} :root{--announcement-h:0px!important}",
+ "url": "https://beui.dev/components/motion/loader",
+ "duration": 1.35,
+ "cursor": [
+  {
+   "t": 0,
+   "at": [
+    860,
+    600
+   ]
+  },
+  {
+   "t": 0.1,
+   "to": 0.7,
+   "at": [
+    735,
+    545
+   ]
+  }
+ ],
+ "clicks": [],
+ "camera": [
+  {
+   "t": 0,
+   "zoom": 1.55,
+   "at": [
+    675,
+    468
+   ]
+  }
+ ],
+ "cursor_effects": []
+}

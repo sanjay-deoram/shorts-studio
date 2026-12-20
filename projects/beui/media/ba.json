@@ -1,0 +1,55 @@
+{
+ "viewport": [
+  1100,
+  940
+ ],
+ "fps": 30,
+ "out_w": 1320,
+ "cursor_px": 29,
+ "cursor_style": "ink",
+ "follow_lag": 0.09,
+ "css": "body > aside{display:none!important} :root{--announcement-h:0px!important}",
+ "url": "https://beui.dev/components/motion/before-after-slider",
+ "duration": 1.45,
+ "cursor": [
+  {
+   "t": 0,
+   "at": [
+    677,
+    515
+   ]
+  },
+  {
+   "t": 0.15,
+   "to": 0.6,
+   "at": [
+    480,
+    515
+   ]
+  },
+  {
+   "t": 0.7,
+   "to": 1.2,
+   "at": [
+    820,
+    515
+   ]
+  }
+ ],
+ "drags": [
+  [
+   0.05,
+   1.3
+  ]
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "zoom": 1.45,
+   "at": [
+    640,
+    520
+   ]
+  }
+ ]
+}

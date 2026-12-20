@@ -1,0 +1,52 @@
+{
+ "viewport": [
+  1100,
+  940
+ ],
+ "fps": 30,
+ "out_w": 1320,
+ "cursor_px": 29,
+ "cursor_style": "ink",
+ "follow_lag": 0.09,
+ "css": "body > aside{display:none!important} :root{--announcement-h:0px!important}",
+ "url": "https://beui.dev/components/motion/bookshelf",
+ "duration": 1.35,
+ "cursor": [
+  {
+   "t": 0,
+   "at": [
+    860,
+    700
+   ]
+  },
+  {
+   "t": 0.05,
+   "to": 0.32,
+   "at": [
+    744,
+    520
+   ]
+  }
+ ],
+ "clicks": [
+  0.36
+ ],
+ "real_clicks": true,
+ "camera": [
+  {
+   "t": 0,
+   "zoom": 1.4,
+   "at": [
+    678,
+    500
+   ]
+  }
+ ],
+ "cursor_effects": [
+  {
+   "type": "trail",
+   "t": 0.05,
+   "to": 0.33
+  }
+ ]
+}

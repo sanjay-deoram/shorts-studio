@@ -1,0 +1,137 @@
+{
+ "viewport": [
+  1100,
+  940
+ ],
+ "fps": 30,
+ "out_w": 1320,
+ "cursor_px": 31,
+ "cursor_style": "ink",
+ "follow_lag": 0.09,
+ "css": "body > aside{display:none!important} :root{--announcement-h:0px!important}",
+ "url": "https://beui.dev/",
+ "duration": 10.4,
+ "boxes": {
+  "logo": "header a[href=\"/\"]",
+  "gh": "a[href*=\"github.com\"]",
+  "para": "p.text-pretty"
+ },
+ "cursor": [
+  {
+   "t": 0,
+   "at": [
+    600,
+    520
+   ]
+  },
+  {
+   "t": 0.45,
+   "to": 1.05,
+   "at": "logo",
+   "ax": 0.25,
+   "ay": 0.75
+  },
+  {
+   "t": 1.6,
+   "to": 2.25,
+   "at": "gh",
+   "ax": 0.35,
+   "ay": 0.85
+  },
+  {
+   "t": 3.5,
+   "to": 4.2,
+   "at": "para",
+   "ax": 0.05,
+   "ay": 1.25
+  },
+  {
+   "t": 6.9,
+   "to": 7.9,
+   "at": [
+    908,
+    392
+   ]
+  },
+  {
+   "t": 8.2,
+   "to": 8.9,
+   "at": [
+    820,
+    392
+   ]
+  },
+  {
+   "t": 9.0,
+   "to": 9.8,
+   "at": [
+    980,
+    392
+   ]
+  }
+ ],
+ "clicks": [
+  1.08
+ ],
+ "drags": [
+  [
+   8.1,
+   9.9
+  ]
+ ],
+ "scroll": [
+  {
+   "t": 6.6,
+   "to": 7.7,
+   "y": 380
+  }
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "zoom": 1,
+   "at": [
+    550,
+    470
+   ]
+  },
+  {
+   "t": 1.9,
+   "to": 2.5,
+   "zoom": 2.0,
+   "at": "gh"
+  },
+  {
+   "t": 3.2,
+   "to": 3.9,
+   "zoom": 1,
+   "at": [
+    550,
+    470
+   ]
+  }
+ ],
+ "cursor_effects": [
+  {
+   "type": "trail",
+   "t": 1.6,
+   "to": 2.25
+  },
+  {
+   "type": "trail",
+   "t": 3.5,
+   "to": 4.2
+  },
+  {
+   "type": "punch",
+   "t": 4.2,
+   "to": 6.5,
+   "zoom": 1.5,
+   "at": [
+    908,
+    200
+   ],
+   "fade": 0.6
+  }
+ ]
+}

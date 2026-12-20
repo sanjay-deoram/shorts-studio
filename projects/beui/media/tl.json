@@ -1,0 +1,62 @@
+{
+ "viewport": [
+  1100,
+  940
+ ],
+ "fps": 30,
+ "out_w": 1320,
+ "cursor_px": 29,
+ "cursor_style": "ink",
+ "follow_lag": 0.09,
+ "css": "body > aside{display:none!important} :root{--announcement-h:0px!important}",
+ "url": "https://beui.dev/components/motion/timeline",
+ "duration": 1.95,
+ "cursor": [
+  {
+   "t": 0,
+   "at": [
+    760,
+    700
+   ]
+  },
+  {
+   "t": 0.05,
+   "to": 0.35,
+   "at": [
+    690,
+    640
+   ]
+  },
+  {
+   "t": 0.45,
+   "to": 1.4,
+   "at": [
+    420,
+    640
+   ]
+  }
+ ],
+ "drags": [
+  [
+   0.4,
+   1.45
+  ]
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "zoom": 1.4,
+   "at": [
+    678,
+    560
+   ]
+  }
+ ],
+ "cursor_effects": [
+  {
+   "type": "trail",
+   "t": 0.05,
+   "to": 0.38
+  }
+ ]
+}
