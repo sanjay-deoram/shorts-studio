@@ -35,7 +35,8 @@ SKELETON = {
     "caption_style": {"y": 960, "font": "Geist Caption", "size": 66, "color": "#FFFFFF",
                       "box": "#000000", "box_pad": 16},
     "screen_segments": [],
-    "texts": [], "sfx": [], "music": None,
+    "texts": [], "music": None,
+    "sfx": [{"name": "u_1pruylktlg-riser-7-130957.mp3", "start": 0, "vol": 0.7}],
 }
 
 

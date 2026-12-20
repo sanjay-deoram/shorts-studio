@@ -49,6 +49,13 @@ Leave existing edits and the other video formats unchanged.
 
 ## Default sound effects for every half-split edit
 
+Start each new half-split video with the approved Riser 7 under the opening narration.
+Use `{"name":"u_1pruylktlg-riser-7-130957.mp3","start":0,"vol":0.7}` once.
+The new project template includes it. Keep it when adding the CIGG cues, and add it to older
+templates when making a new edit. The swell peaks around 1.9 s. Keep the voice clear and
+let the tail fade naturally. Skip it if the user requests a different opening or no effects.
+
+
 Use the original Hallmark CIGG sounds approved on Bklit. Reference mix: `projects/bklit-ink/half.json`.
 Add the relevant cues to each new project's `sfx` array. Names below are relative to `assets/sfx/`.
 Volumes are linear gains for half_render, before final loudness normalization.
@@ -251,6 +258,6 @@ frame the user picks). Template: `projects/ui-ux-pro-max/build/thumb.py` (import
     { "note": "without", "at_word": 96, "pieces": [[62, 65], [86, 92]], "crop": [450, 80, 2100, 1867] },
     { "note": "with (slow re-recorded scroll)", "at_word": 137, "file": "media/tessmere_scroll.mp4", "speed": 1.0 }
   ],
-  "texts": [], "sfx": [{"name":"cigg/Clicks/Click - Pen 01","at_word":45,"offset":-0.04,"vol":1.4}], "music": null
+  "texts": [], "sfx": [{"name":"u_1pruylktlg-riser-7-130957.mp3","start":0,"vol":0.7}, {"name":"cigg/Clicks/Click - Pen 01","at_word":45,"offset":-0.04,"vol":1.4}], "music": null
 }
 ```
