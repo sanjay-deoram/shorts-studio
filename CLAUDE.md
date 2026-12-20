@@ -53,7 +53,7 @@ When the user says to show a website, record a real browser loading it and scrol
 - Desktop layout by default (1280x800 at 2x), shown ~980 px wide, centered around y=760 so captions stay visible.
   Use `--mobile` for sites that look better on a phone layout (then show ~620 px wide).
 - It shows from the word where they name the site until the sentence ends (`at_word` / `until_word`).
-- SFX: `click` on entry. No exit sound unless asked.
+- SFX: `cigg/Whooshes/Whoosh - Swipe Screen - Fast` (offset -0.18) on entry. No exit sound unless asked.
 - Hard cut in and out. No slide, zoom or spin in.
 - Cookie banners are declined automatically in a warm-up pass so they never show up in the take. Promo popups
   ("Not now", "No thanks", "Close") get closed too.
@@ -67,7 +67,7 @@ When the user says to show a website, record a real browser loading it and scrol
 
 ### Before / after
 When the user says "before and after": show the **before** (screenshot or recording) as a popup with a `before` label,
-then the **after** with an `after` label. Each gets a sound: default `pop` for before, `ding` (vol 0.6) for after.
+then the **after** with an `after` label. Each gets a sound: `cigg/Extras/Pop 01` for before, `cigg/Clicks/Click - Snap 01` for after.
 Same size and position for both so it reads as a comparison. Screenshots: `record_site.py <url> out.png --still`,
 or files the user provides in `projects/<name>/media/`.
 
@@ -117,11 +117,26 @@ Reference: https://www.youtube.com/shorts/J0D2HsWEk8Q ("a note on big tech", @ga
   "subscribe" animations or whoosh-on-every-cut. Only add those when the user asks.
 - Default transition is a **hard cut**. The only allowed micro-motion is `"anim": "pop"` on a text item (80 ms)
   and only when asked.
-- SFX: at most one per visual event (popup, before/after, intro hit). **Default kit = the gazi clicks/pops** in
-  `assets/sfx/gazi/` (gazi_01..07, cut from the first 6 s of the reference with Demucs; reference them as
-  `"gazi/gazi_03"`). Mapping used on design-short: intro words 01, 03, hero word 04; before 02; after 05; website
-  popups 06; quick list stills alternate 01 and 03. Volume 0.8–1.1 (user wants SFX clearly audible over the voice).
-- More options to pick from: `assets/sfx/variants/` (19 clicks, pops, shutters; `_menu.m4a` announces each number).
+- SFX: at most one per visual event (popup, before/after, intro hit, screen switch, zoom). Volume 0.8–1.1 (user
+  wants SFX clearly audible over the voice).
+- **SFX kit = the Cigg Free SFX Pack, for every format (user, 2026-12-19).** Use only these sounds from now on, in
+  the standard edit, `/half-split` and `/split-screen`. Copied into `assets/sfx/cigg/<Category>/` with the original
+  file names (source: `/Volumes/Samsung SSD/Code/VideoEdittingPlayground/Cigg Free SFX Pack/`). Reference them
+  by path without `.wav`: `"name": "cigg/Whooshes/Whoosh - Swipe Screen - Fast"`. Categories: Clicks (Mouse, Pen,
+  Snap, Keyboard, Lighter Flick), Extras (Pop 01, Fingers Snap, Page Flip, Ping, Bells), Whooshes, Transitions,
+  Impacts, Risers, Mechanical Elements.
+  - Mapping (first used on `projects/hallmark`): screen/segment switch or popup entry → `Whooshes/Whoosh - Swipe
+    Screen - Fast` (offset -0.18, vol 0.9), alternate with `Whoosh - Whip` (offset -0.5, vol 1.0) or `Whoosh -
+    Smooth - Fast` (offset -0.33, vol 0.7); zoom-in / logo / naming the product → `Clicks/Click - Mouse` (1.0);
+    a second accent / before → `Extras/Pop 01` (0.8); after / CTA ("comment link") → `Clicks/Click - Snap 01` (0.9).
+    Quick list stills alternate `Click - Mouse` and `Pop 01`.
+  - Whooshes peak late: set `offset` to minus the peak time so the peak lands on the cut (Swipe 0.18 s, Smooth
+    0.33 s, Whip 0.50 s). Clicks and pops peak at ~0.01 s, no offset.
+  - Impacts, Risers, Transitions and Mechanical Elements are loud and long (2–12 s, mean up to -12 dB): only for a
+    deliberate big moment, vol ≤ 0.5. Never a whoosh on every cut of the face; only where the picture changes.
+- Older kits (projects before 2026-12-19, don't use for new edits): gazi clicks/pops in `assets/sfx/gazi/`
+  (`"gazi/gazi_03"`; design-short mapping: intro words 01, 03, hero 04; before 02; after 05; website popups 06).
+- `assets/sfx/variants/` (19 clicks, pops, shutters; `_menu.m4a` announces each number).
   Reference as `"variants/04_pen_click"`. Regenerate with `tools/sfx_variants.py`. The synthesized kit in `assets/sfx/` (pop,
   click, whoosh, ding…) is the fallback.
 - To pull SFX from another reference: `yt-dlp` it, `python -m demucs -n htdemucs` on the clip, find transients in

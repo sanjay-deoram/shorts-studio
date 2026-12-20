@@ -124,6 +124,53 @@
     }
   ],
   "texts": [],
-  "sfx": [],
+  "sfx": [
+    {
+      "note": "screen -> localhost:3002",
+      "name": "cigg/Whooshes/Whoosh - Swipe Screen - Fast",
+      "at_word": 11,
+      "offset": -0.18,
+      "vol": 0.9
+    },
+    {
+      "note": "screen -> usehallmark.com",
+      "name": "cigg/Whooshes/Whoosh - Smooth - Fast",
+      "at_word": 24,
+      "offset": -0.33,
+      "vol": 0.7
+    },
+    {
+      "note": "logo zoom on 'Hallmark'",
+      "name": "cigg/Clicks/Click - Mouse",
+      "at_word": 26,
+      "vol": 1.8
+    },
+    {
+      "note": "zoom on 'AI slop'",
+      "name": "cigg/Extras/Pop 01",
+      "at_word": 33,
+      "vol": 1.1
+    },
+    {
+      "note": "screen -> Vantage",
+      "name": "cigg/Whooshes/Whoosh - Whip",
+      "at_word": 60,
+      "offset": -0.5,
+      "vol": 1.0
+    },
+    {
+      "note": "screen -> Cobalt",
+      "name": "cigg/Whooshes/Whoosh - Swipe Screen - Fast",
+      "at_word": 67,
+      "offset": -0.18,
+      "vol": 0.9
+    },
+    {
+      "note": "'comment link'",
+      "name": "cigg/Clicks/Click - Snap 01",
+      "at_word": 168,
+      "vol": 1.6
+    }
+  ],
   "music": null
 }
