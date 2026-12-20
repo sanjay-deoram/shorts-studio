@@ -1,0 +1,41 @@
+{
+  "viewport": [
+    1100,
+    860
+  ],
+  "cursor_px": 31,
+  "url": "https://www.usehallmark.com/themes/vantage/",
+  "duration": 1.8,
+  "cursor": [
+    {
+      "t": 0,
+      "at": [
+        700,
+        560
+      ]
+    },
+    {
+      "t": 0.1,
+      "to": 1.4,
+      "at": [
+        520,
+        500
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "t": 0,
+      "zoom": 1
+    }
+  ],
+  "scroll": [
+    {
+      "t": 0.4,
+      "to": 1.75,
+      "y": 1900,
+      "ease": "cruise"
+    }
+  ],
+  "cursor_style": "ink"
+}

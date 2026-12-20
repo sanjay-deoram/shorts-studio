@@ -1,0 +1,59 @@
+{
+  "viewport": [
+    1100,
+    860
+  ],
+  "cursor_px": 31,
+  "url": "http://localhost:3002/",
+  "duration": 4.1,
+  "boxes": {
+    "h1": "h1"
+  },
+  "cursor": [
+    {
+      "t": 0,
+      "at": [
+        760,
+        600
+      ]
+    },
+    {
+      "t": 0.1,
+      "to": 0.6,
+      "at": "h1",
+      "ax": 0.4,
+      "ay": 1.1
+    },
+    {
+      "t": 1.0,
+      "to": 2.4,
+      "at": [
+        620,
+        500
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "t": 0,
+      "zoom": 1
+    }
+  ],
+  "scroll": [
+    {
+      "t": 0.5,
+      "to": 3.9,
+      "y": "bottom",
+      "ease": "cruise"
+    }
+  ],
+  "cursor_style": "ink",
+  "cursor_effects": [
+    {
+      "type": "trail",
+      "t": 0.05,
+      "to": 0.66,
+      "fade": 0.12
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "viewport": [
+    1100,
+    860
+  ],
+  "cursor_px": 31,
+  "url": "http://localhost:3001/",
+  "duration": 2.1,
+  "cursor": [
+    {
+      "t": 0,
+      "at": [
+        760,
+        600
+      ]
+    },
+    {
+      "t": 0.2,
+      "to": 1.6,
+      "at": [
+        560,
+        480
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "t": 0,
+      "zoom": 1
+    }
+  ],
+  "scroll": [
+    {
+      "t": 0.6,
+      "to": 2.0,
+      "y": 2600,
+      "ease": "cruise"
+    }
+  ],
+  "cursor_style": "ink",
+  "cursor_effects": []
+}
