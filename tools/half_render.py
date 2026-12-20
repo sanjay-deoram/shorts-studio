@@ -110,6 +110,54 @@ def card_assets(lay, cw_, ch_, cx_, cy_, top_h, deco_path, mask_path):
     m.save(mask_path)
 
 
+def tighten(tl, src, c):
+    """cuts.tight_edges: trim each kept piece to the real speech inside it (10 ms RMS windows above `db`), keeping
+    `lead` s before the first loud window and `tail` s after the last, so no room tone or click is left at a cut.
+    cuts.beats [{"after_word": i, "dur": s}]: then extend the piece holding word i by `dur` s of the real pause
+    after it: a deliberate beat, only where the screen is showing something."""
+    import numpy as np
+    te = c.get("tight_edges")
+    beats = c.get("beats", [])
+    if not te and not beats:
+        return
+    te = te if isinstance(te, dict) else {}
+    db_floor, lead, tail = te.get("db", -30), te.get("lead", 0.03), te.get("tail", 0.05)
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-vn", "-ac", "1", "-ar", "16000",
+                                      "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    win = 160
+    n = len(a) // win
+    db = 20 * np.log10(np.sqrt((a[:n * win].reshape(n, win) ** 2).mean(1)) + 1e-9)
+    keep = []
+    for s, e in tl.keep:
+        if te:
+            i0, i1 = int(s * 100), int(e * 100)
+            loud = np.nonzero(db[i0:i1] > db_floor)[0]
+            if len(loud):
+                s = max(s, (i0 + loud[0]) / 100 - lead)
+                e = min(e, (i0 + loud[-1] + 1) / 100 + tail)
+        if e - s > 0.04:
+            keep.append([s, e])
+    for b in beats:
+        w = tl.words[b["after_word"]]
+        k = next((k for k, (s, e) in enumerate(keep) if s <= w["start"] + 0.05 <= e or s <= w["end"] - 0.05 <= e),
+                 None)
+        if k is None:
+            print(f"beat: word {b['after_word']} not in a kept piece")
+            continue
+        nxt = keep[k + 1][0] if k + 1 < len(keep) else 1e9
+        keep[k][1] = min(keep[k][1] + b["dur"], nxt)
+    tl.keep = keep
+    ov = float(c.get("overlap", 0))
+    tl.ov = [0.0] + [min(ov, (keep[k - 1][1] - keep[k - 1][0]) / 2, (keep[k][1] - keep[k][0]) / 2)
+                     for k in range(1, len(keep))]
+    tl.offsets, acc = [], 0.0
+    for (s, e), o in zip(keep, tl.ov):
+        acc -= o
+        tl.offsets.append(acc)
+        acc += e - s
+    tl.duration = acc
+
+
 def render(name, preview=False):
     pdir = ROOT / "projects" / name
     cfg = json.load(open(pdir / "half.json"))
@@ -134,6 +182,7 @@ def render(name, preview=False):
         if 0 <= i < len(words) and not words[i]["w"].endswith((".", "?", "!", ",")):
             words[i] = dict(words[i], w=words[i]["w"] + ".")
     tl = R.Timeline(cfg, words, src_dur, sil, R.loudness_env(src) if (c.get("drop_quiet") or c.get("silence_mode") == "rms") else None)
+    tighten(tl, src, c)
 
     build = pdir / "build"
     build.mkdir(exist_ok=True)
@@ -157,8 +206,11 @@ def render(name, preview=False):
     # ---- bottom: cut camera (same cut/crossfade logic as render.py)
     vparts, aparts = [], []
     for k, (s, e) in enumerate(tl.keep):
-        fc.append(f"[0:v]trim={s + tl.ov[k]:.3f}:{e:.3f},setpts=PTS-STARTPTS[v{k}]")
         d = e - s
+        # fps per piece, then trim to the exact length: the camera is often 23.976 fps, and trimming at its frame
+        # boundaries then converting after the concat left a doubled frame (a visible hitch) at each cut
+        fc.append(f"[0:v]trim={s + tl.ov[k]:.3f}:{e:.3f},setpts=PTS-STARTPTS,fps={FPS},"
+                  f"trim=duration={d - tl.ov[k]:.4f},setpts=PTS-STARTPTS[v{k}]")
         fc.append(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,"
                   f"afade=t=out:st={max(0, d - 0.012):.3f}:d=0.012[a{k}]")
         vparts.append(f"[v{k}]")
@@ -176,7 +228,7 @@ def render(name, preview=False):
         prev = out
     fx, fy, fw, fh = lay.get("face_crop") or [0, 0, cw, ch]
     fc.append(f"[cv]crop={fw}:{fh}:{fx}:{fy},scale={W}:{bot_h}:force_original_aspect_ratio=increase:flags=lanczos,"
-              f"crop={W}:{bot_h},fps={FPS},setsar=1,format=yuv420p[bot]")
+              f"crop={W}:{bot_h},fps={FPS},setpts=N/{FPS}/TB,setsar=1,format=yuv420p[bot]")
 
     # ---- top: screen segments tile the edited timeline
     segs = cfg["screen_segments"]
@@ -244,7 +296,8 @@ def render(name, preview=False):
                       f"format=yuv420p[t{n}]")
         tparts.append(f"[t{n}]")
     labels = tparts
-    fc.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[top]")
+    # both halves on the same exact 30 fps grid, or vstack repeats a face frame where the top switches segment
+    fc.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0,fps={FPS},setpts=N/{FPS}/TB[top]")
     fc.append("[top][bot]vstack=inputs=2[base]")
     cur, n_in = R.add_clips(cfg, tl, pdir, "base", inputs, fc, n_in)   # tip chips, reference pop-ups
     scale = ",scale=540:960" if preview else ""
